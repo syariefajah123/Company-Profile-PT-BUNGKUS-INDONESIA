@@ -271,8 +271,7 @@
   pointer-events: auto;
 }
 
-.actions a,
-.brandCta {
+.actions a{
   position: relative;
   display: flex;
   align-items: center;
@@ -310,8 +309,7 @@
     color 0.3s ease;
 }
 
-.actions a::before,
-.brandCta::before {
+.actions a::before{
   content: "";
   position: absolute;
   inset: 0;
@@ -328,8 +326,7 @@
   pointer-events: none;
 }
 
-.actions a > svg,
-.brandCta > svg {
+.actions a > svg{
   position: relative;
   z-index: 2;
   flex: 0 0 21px;
@@ -341,8 +338,7 @@
     transform 0.4s ease;
 }
 
-.actions a > span,
-.brandCta > span {
+.actions a > span {
   position: relative;
   z-index: 2;
   display: block;
@@ -364,8 +360,7 @@
     transform 0.4s ease;
 }
 
-.actions a:hover,
-.brandCta:hover {
+.actions a:hover{
   flex-basis: 220px;
   width: 220px;
   color: #ffffff;
@@ -383,27 +378,23 @@
   transform: translateY(-5px);
 }
 
-.actions a:hover::before,
-.brandCta:hover::before {
+.actions a:hover::before{
   transform: translateX(130%);
   transition: transform 0.75s ease;
 }
 
-.actions a:hover > svg,
-.brandCta:hover > svg {
+.actions a:hover > svg{
   color: #ffffff;
   transform: scale(1.08);
 }
 
-.actions a:hover > span,
-.brandCta:hover > span {
+.actions a:hover > span{
   max-width: 155px;
   opacity: 1;
   transform: translateX(0);
 }
 
-.actions a:focus-visible,
-.brandCta:focus-visible {
+.actions a:focus-visible{
   flex-basis: 220px;
   width: 220px;
   outline: 3px solid #2787a4;
@@ -416,13 +407,11 @@
     );
 }
 
-.actions a:focus-visible > svg,
-.brandCta:focus-visible > svg {
+.actions a:focus-visible > svg{
   color: #ffffff;
 }
 
-.actions a:focus-visible > span,
-.brandCta:focus-visible > span {
+.actions a:focus-visible > span{
   max-width: 155px;
   opacity: 1;
   transform: translateX(0);
@@ -461,539 +450,46 @@
     );
 }
 
-.brandSection {
-  --brand-ink: #142d55;
-  --brand-blue: #2787a4;
-  --brand-cyan: #36a3bd;
-  --brand-muted: #596b7d;
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  color: var(--brand-ink);
-  background: transparent;
-}
 
-.brandExperience {
-  position: relative;
-  width: 100%;
-  height: 185svh;
-}
 
-.brandIntroHero {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 100svh;
-  min-height: 640px;
-  padding:
-    65px
-    clamp(25px, 6.2vw, 100px);
-  overflow: hidden;
-  isolation: isolate;
-  background: transparent;
-}
 
-.brandGrid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns:
-    minmax(0, 0.96fr)
-    minmax(0, 1.04fr);
-  align-items: center;
-  gap: clamp(25px, 4vw, 70px);
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-}
 
-.brandCopy {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 700px;
-}
 
-.brandHeadline {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow: visible;
-  font-family:
-    var(--font-geist-sans, Arial),
-    Helvetica,
-    sans-serif;
-  font-size: clamp(48px, 5.7vw, 88px);
-  font-weight: 550;
-  line-height: 0.99;
-  letter-spacing: -0.085em;
-  color: var(--brand-ink);
-}
 
-.brandLineMask {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-  padding: 0.08em 0.16em 0.17em 0.035em;
-  margin: -0.08em -0.16em -0.17em -0.035em;
-  white-space: nowrap;
-}
 
-.brandLineMask > span,
-.brandLineMask > strong,
-.brandLineMask > em {
-  display: block;
-  white-space: nowrap;
-  will-change: transform;
-}
 
-.brandHeadlineBold {
-  font-weight: 900;
-  letter-spacing: -0.09em;
-  color: var(--brand-ink);
-}
 
-.brandHeadlineItalic {
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-  font-size: 1.07em;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.075em;
-  color: var(--brand-blue);
-}
 
-.brandHeadlineAccent {
-  font-weight: 900;
-  letter-spacing: -0.09em;
-  color: var(--brand-ink);
-}
 
-.brandDescription {
-  max-width: 455px;
-  margin: 27px 0 0;
-  font-family:
-    var(--font-geist-sans, Arial),
-    Helvetica,
-    sans-serif;
-  font-size: clamp(13px, 1.05vw, 15px);
-  font-weight: 400;
-  line-height: 1.95;
-  letter-spacing: 0.005em;
-  color: rgba(20, 45, 85, 0.78);
-}
 
-.brandCta {
-  margin-top: 32px;
-  pointer-events: auto;
-}
 
-.brandVisual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-width: 0;
-  min-height: min(78svh, 740px);
-  perspective: 1100px;
-  perspective-origin: 50% 48%;
-  transform-style: preserve-3d;
-  isolation: isolate;
-  overflow: visible;
-}
 
-.brandVisualGlow {
-  position: absolute;
-  width: 78%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle,
-      rgba(133, 197, 209, 0.20) 0%,
-      rgba(75, 133, 184, 0.08) 42%,
-      transparent 72%
-    );
-  filter: blur(38px);
-  pointer-events: none;
-  z-index: 0;
-}
 
-.brandBoxAssembly {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 3;
-  width: min(94%, 620px);
-  height: min(88%, 650px);
-  transform:
-    translate(-50%, -50%)
-    rotate(-2deg);
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxShadow {
-  position: absolute;
-  left: 17%;
-  bottom: 9%;
-  width: 66%;
-  height: 17%;
-  border-radius: 50%;
-  background: rgba(20, 45, 85, 0.19);
-  filter: blur(28px);
-  opacity: 0.55;
-  transform:
-    translateZ(-45px)
-    rotateX(78deg);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
 
-.brandBoxPanel {
-  position: absolute;
-  display: block;
-  box-sizing: border-box;
-  overflow: visible;
-  border: 1px solid rgba(20, 45, 85, 0.20);
-  border-radius: 2px;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-  will-change: transform;
-}
 
-.brandBoxBase {
-  top: 31%;
-  left: 30%;
-  z-index: 1;
-  width: 40%;
-  height: 38%;
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #f6fbfd 52%,
-      #e2f0f7 100%
-    );
-  box-shadow:
-    inset 0 0 0 7px rgba(255, 255, 255, 0.35),
-    0 12px 26px rgba(20, 45, 85, 0.07);
-}
 
-.brandBoxBase::before {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border: 1px solid rgba(39, 135, 164, 0.17);
-  pointer-events: none;
-}
 
-.brandBoxBack {
-  top: 9%;
-  left: 30%;
-  z-index: 3;
-  width: 40%;
-  height: 22%;
-  transform-origin: 50% 100%;
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #f0f7fb 58%,
-      #dcebf3 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 7px 16px rgba(20, 45, 85, 0.08);
-}
 
-.brandBoxFront {
-  top: 69%;
-  left: 30%;
-  z-index: 4;
-  width: 40%;
-  height: 22%;
-  transform-origin: 50% 0%;
-  background:
-    linear-gradient(
-      180deg,
-      #f8fcfe 0%,
-      #dcecf4 100%
-    );
-  box-shadow:
-    0 8px 18px rgba(20, 45, 85, 0.08);
-}
 
-.brandBoxScore {
-  position: absolute;
-  display: block;
-  width: 100%;
-  height: 1px;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(39, 135, 164, 0.42) 0 5px,
-      transparent 5px 10px
-    );
-  pointer-events: none;
-}
 
-.brandBoxBack > .brandBoxScore {
-  bottom: 0;
-  left: 0;
-}
 
-.brandBoxFront > .brandBoxScore {
-  top: 0;
-  left: 0;
-}
 
-.brandBoxLeft {
-  top: 31%;
-  left: 8%;
-  z-index: 2;
-  width: 22%;
-  height: 38%;
-  transform-origin: 100% 50%;
-  background:
-    linear-gradient(
-      120deg,
-      #eaf4f8 0%,
-      #d6e8f1 100%
-    );
-}
 
-.brandBoxRight {
-  top: 31%;
-  right: 8%;
-  z-index: 2;
-  width: 22%;
-  height: 38%;
-  transform-origin: 0% 50%;
-  background:
-    linear-gradient(
-      240deg,
-      #ffffff 0%,
-      #dcecf4 100%
-    );
-}
 
-.brandBoxLid {
-  position: absolute;
-  top: -96%;
-  left: 0;
-  z-index: 8;
-  width: 100%;
-  height: 96%;
-  border: 1px solid rgba(20, 45, 85, 0.18);
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #f3f9fc 56%,
-      #dcecf4 100%
-    );
-  box-shadow:
-    0 12px 28px rgba(20, 45, 85, 0.10);
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxTuck {
-  position: absolute;
-  top: -17%;
-  left: 13%;
-  z-index: 9;
-  width: 74%;
-  height: 18%;
-  border: 1px solid rgba(20, 45, 85, 0.20);
-  border-radius: 1px;
-  background:
-    linear-gradient(
-      180deg,
-      #e2eff5 0%,
-      #ffffff 100%
-    );
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxTuck span {
-  position: absolute;
-  inset: 22% 12%;
-  border-top: 1px dashed rgba(39, 135, 164, 0.38);
-}
 
-.brandBoxSideLine {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  width: 1px;
-  height: 76%;
-  background: rgba(39, 135, 164, 0.18);
-}
 
-.brandBoxSideFlap {
-  position: absolute;
-  top: -32%;
-  left: 0;
-  z-index: 7;
-  width: 100%;
-  height: 32%;
-  border: 1px solid rgba(20, 45, 85, 0.16);
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #dcecf4 100%
-    );
-  clip-path:
-    polygon(
-      0 0,
-      100% 0,
-      88% 100%,
-      12% 100%
-    );
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxSideFlap span {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  bottom: 12%;
-  height: 1px;
-  background: rgba(39, 135, 164, 0.35);
-}
 
-.brandStory {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  min-height: 68svh;
-  padding:
-    clamp(85px, 11vh, 135px)
-    clamp(25px, 6.2vw, 100px);
-  scroll-margin-top: 30px;
-  background: transparent;
-}
 
-.brandStoryGrid {
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1.1fr)
-    minmax(0, 0.9fr);
-  align-items: end;
-  gap: clamp(35px, 8vw, 130px);
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-}
 
-.brandStoryHeading {
-  max-width: 780px;
-  margin: 0;
-  font-family:
-    var(--font-geist-sans, Arial),
-    Helvetica,
-    sans-serif;
-  font-size: clamp(40px, 5.2vw, 76px);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.075em;
-  color: var(--brand-ink);
-}
 
-.brandStoryHeading .brandStoryItalic {
-  display: block;
-  margin-top: 8px;
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--brand-blue);
-}
 
-.brandStoryCopy {
-  max-width: 500px;
-}
 
-.brandStoryCopy p {
-  margin: 0 0 20px;
-  font-family:
-    var(--font-geist-sans, Arial),
-    Helvetica,
-    sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.95;
-  color: rgba(20, 45, 85, 0.78);
-}
 
-@media (max-width: 1100px) and (min-width: 768px) {
-  .brandGrid {
-    grid-template-columns:
-      minmax(0, 0.95fr)
-      minmax(0, 1.05fr);
-    gap: 20px;
-  }
 
-  .brandHeadline {
-    font-size: clamp(44px, 5.7vw, 72px);
-  }
-
-  .brandVisual {
-    min-height: 620px;
-  }
-
-  .brandBoxAssembly {
-    width: 100%;
-    height: 86%;
-  }
-}
-
-@media (max-width: 900px) and (min-width: 768px) {
-  .brandIntroHero {
-    padding-inline: 28px;
-  }
-
-  .brandHeadline {
-    font-size: clamp(42px, 5.5vw, 60px);
-  }
-
-  .brandDescription {
-    font-size: 12px;
-  }
-
-  .brandVisual {
-    min-height: 520px;
-  }
-
-  .brandBoxAssembly {
-    width: 112%;
-    height: 82%;
-  }
-
-  .brandStoryGrid {
-    gap: 35px;
-  }
-}
 
 @media (max-width: 767px) {
   .section {
@@ -1061,175 +557,12 @@
     width: 190px;
   }
 
-  .brandExperience {
-    height: auto;
-    min-height: 0;
   }
 
-  .brandIntroHero {
-    position: relative;
-    top: auto;
-    height: auto;
-    min-height: 0;
-    padding: 112px 22px 50px;
-    overflow: hidden;
-  }
 
-  .brandGrid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
 
-  .brandCopy {
-    max-width: 100%;
-  }
-
-  .brandHeadline {
-    font-size: clamp(42px, 10.2vw, 64px);
-    line-height: 1.02;
-    letter-spacing: -0.075em;
-  }
-
-  .brandLineMask {
-    padding-bottom: 0.18em;
-    margin-bottom: -0.18em;
-  }
-
-  .brandDescription {
-    max-width: 430px;
-    margin-top: 20px;
-    font-size: 12px;
-    line-height: 1.85;
-  }
-
-  .brandCta {
-    margin-top: 23px;
-  }
-
-  .brandVisual {
-    width: 100%;
-    height: min(105vw, 460px);
-    min-height: 330px;
-    margin-top: 4px;
-  }
-
-  .brandBoxAssembly {
-    width: min(100%, 470px);
-    height: 100%;
-  }
-
-  .brandStory {
-    min-height: auto;
-    padding: 80px 23px;
-  }
-
-  .brandStoryGrid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .brandStoryHeading {
-    font-size: clamp(39px, 9vw, 58px);
-  }
-
-  .brandStoryCopy p {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 390px) {
-  .brandIntroHero {
-    padding-inline: 18px;
-  }
-
-  .brandHeadline {
-    font-size: clamp(39px, 10.1vw, 47px);
-  }
-
-  .brandDescription {
-    font-size: 11px;
-  }
-
-  .brandVisual {
-    min-height: 300px;
-  }
-
-  .brandBoxAssembly {
-    width: 105%;
-    height: 100%;
-  }
-
-  .brandStory {
-    padding-inline: 19px;
-  }
-}
-
-@media (max-height: 720px) and (min-width: 768px) {
-  .brandIntroHero {
-    min-height: 600px;
-    padding-block: 65px 40px;
-  }
-
-  .brandHeadline {
-    font-size: clamp(45px, 5.2vw, 73px);
-  }
-
-  .brandDescription {
-    margin-top: 19px;
-  }
-
-  .brandCta {
-    margin-top: 22px;
-  }
-
-  .brandVisual {
-    min-height: 550px;
-  }
-}
-
-@media (hover: none) {
-  .brandCta {
-    flex-basis: 215px;
-    width: 215px;
-    color: #ffffff;
-    border-color: #2787a4;
-    background:
-      linear-gradient(
-        120deg,
-        #142d55,
-        #2787a4
-      );
-  }
-
-  .brandCta > svg {
-    color: #ffffff;
-  }
-
-  .brandCta > span {
-    max-width: 155px;
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .brandExperience {
-    height: auto;
-    min-height: auto;
-  }
-
-  .brandIntroHero {
-    position: relative;
-    top: auto;
-    height: auto;
-    min-height: 100svh;
-  }
-
-  .brandCta,
-  .brandCta::before,
-  .brandCta > svg,
-  .brandCta > span,
   .actions a,
   .actions a::before,
   .actions a > svg,
@@ -1239,286 +572,23 @@
   }
 }
 
-.brandVisual {
-  perspective: 1300px;
-  perspective-origin: 50% 46%;
-}
 
-.brandBoxAssembly {
-  transform:
-    translate3d(-50%, -50%, 0)
-    rotateX(8deg)
-    rotateY(-7deg)
-    rotateZ(-2deg)
-    scale(0.90);
-  transform-origin: 50% 50%;
-  transform-style: preserve-3d;
-}
 
-.brandBoxBase {
-  top: 31%;
-  left: 30%;
-  width: 40%;
-  height: 38%;
-  z-index: 1;
-  border: 1px solid rgba(20, 45, 85, 0.22);
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #f8fcfe 42%,
-      #e2eff6 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.86),
-    inset 0 -12px 22px rgba(94, 145, 176, 0.07),
-    0 12px 26px rgba(20, 45, 85, 0.08);
-}
 
-.brandBoxBack {
-  top: 9%;
-  left: 30%;
-  width: 40%;
-  height: 22%;
-  z-index: 3;
-  transform-origin: 50% 100%;
-  background:
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #f0f7fb 58%,
-      #dcebf3 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 7px 16px rgba(20, 45, 85, 0.08);
-}
 
-.brandBoxFront {
-  top: 69%;
-  left: 30%;
-  width: 40%;
-  height: 22%;
-  z-index: 4;
-  transform-origin: 50% 0%;
-  background:
-    linear-gradient(
-      180deg,
-      #f7fbfd 0%,
-      #e7f1f6 58%,
-      #d6e7f0 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.68),
-    0 8px 18px rgba(20, 45, 85, 0.09);
-}
 
-.brandBoxLeft {
-  top: 31%;
-  left: 8%;
-  width: 22%;
-  height: 38%;
-  z-index: 2;
-  transform-origin: 100% 50%;
-  background:
-    linear-gradient(
-      120deg,
-      #eaf4f8 0%,
-      #dcecf3 54%,
-      #cbdfe9 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.62),
-    0 8px 18px rgba(20, 45, 85, 0.07);
-}
 
-.brandBoxRight {
-  top: 31%;
-  right: 8%;
-  width: 22%;
-  height: 38%;
-  z-index: 2;
-  transform-origin: 0% 50%;
-  background:
-    linear-gradient(
-      240deg,
-      #ffffff 0%,
-      #edf6fa 54%,
-      #d8e9f1 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 8px 18px rgba(20, 45, 85, 0.07);
-}
 
-.brandBoxBack::before,
-.brandBoxFront::before,
-.brandBoxLeft::before,
-.brandBoxRight::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgba(39, 135, 164, 0.13);
-  pointer-events: none;
-  transform: translateZ(1px);
-}
 
-.brandBoxFront::after {
-  content: "";
-  position: absolute;
-  bottom: 4%;
-  left: 23%;
-  width: 54%;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(39, 135, 164, 0.30) 14%,
-    rgba(39, 135, 164, 0.30) 86%,
-    transparent
-  );
-  box-shadow: 0 1px 2px rgba(20, 45, 85, 0.10);
-  pointer-events: none;
-}
 
-.brandBoxLid {
-  top: -173%;
-  left: 0;
-  width: 100%;
-  height: 173%;
-  z-index: 8;
-  border: 1px solid rgba(20, 45, 85, 0.20);
-  border-radius: 2px;
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #f7fbfd 42%,
-      #e6f1f6 78%,
-      #d6e7f0 100%
-    );
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
-    0 14px 30px rgba(20, 45, 85, 0.13);
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxLid::before {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  border: 1px solid rgba(39, 135, 164, 0.14);
-  pointer-events: none;
-  transform: translateZ(1px);
-}
 
-.brandBoxTuck {
-  top: -17%;
-  left: 13%;
-  width: 74%;
-  height: 18%;
-  z-index: 9;
-  border: 1px solid rgba(20, 45, 85, 0.22);
-  border-radius: 1px;
-  background:
-    linear-gradient(
-      180deg,
-      #dcebf2 0%,
-      #f8fcfe 58%,
-      #ffffff 100%
-    );
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.9),
-    0 3px 7px rgba(20, 45, 85, 0.08);
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
 
-.brandBoxSideFlap {
-  top: -45%;
-  left: 0;
-  width: 100%;
-  height: 45%;
-  z-index: 7;
-  border: 1px solid rgba(20, 45, 85, 0.18);
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff 0%,
-      #edf6fa 56%,
-      #dcebf3 100%
-    );
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    88% 100%,
-    12% 100%
-  );
-  transform-origin: 50% 100%;
-  transform-style: preserve-3d;
-  box-shadow: 0 5px 12px rgba(20, 45, 85, 0.06);
-}
 
-.brandBoxBaseArtwork,
-.brandBoxLidArtwork,
-.brandBoxWallMicro,
-.brandBoxFrontMark {
-  display: none !important;
-}
 
-@media (max-width: 1100px) and (min-width: 768px) {
-  .brandBoxAssembly {
-    transform:
-      translate3d(-50%, -50%, 0)
-      rotateX(8deg)
-      rotateY(-7deg)
-      rotateZ(-2deg)
-      scale(0.86);
-  }
-}
 
-@media (max-width: 767px) {
-  .brandBoxAssembly {
-    transform:
-      translate3d(-50%, -50%, 0)
-      rotateX(7deg)
-      rotateY(-6deg)
-      rotateZ(-2deg)
-      scale(0.78);
-  }
-}
 
-.brandBoxLeft .brandBoxSideFlap {
-  top: 0;
-  left: -90%;
-  width: 90%;
-  height: 100%;
-  transform-origin: 100% 50%;
-  clip-path: polygon(
-    0 8%,
-    100% 0,
-    100% 100%,
-    0 92%
-  );
-}
 
-.brandBoxRight .brandBoxSideFlap {
-  top: 0;
-  left: 100%;
-  width: 90%;
-  height: 100%;
-  transform-origin: 0% 50%;
-  clip-path: polygon(
-    0 0,
-    100% 8%,
-    100% 92%,
-    0 100%
-  );
-}
 
 .heading {
   display: flex;
@@ -1602,75 +672,12 @@
   }
 }
 
-.brandStory {
-  z-index: 2;
-  border-top: 0;
-}
 
-.brandStoryItalic {
-  display: block;
-  margin-top: 8px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  font-style: italic;
-  color: var(--brand-blue);
-}
 
-.brandStoryRevealLine {
-  position: relative;
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-}
 
-.brandStoryRevealContent {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  will-change: opacity;
-}
 
-.brandStoryRevealBlock {
-  position: absolute;
-  z-index: 2;
-  top: 0.04em;
-  right: 0;
-  bottom: 0.04em;
-  left: 0;
-  display: block;
-  border-radius: 2px;
-  background: linear-gradient(
-    105deg,
-    var(--brand-blue),
-    var(--brand-cyan)
-  );
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-  pointer-events: none;
-}
 
-@media (max-width: 767px) {
-  .brandStoryRevealLine {
-    max-width: 100%;
-  }
 
-  .brandStoryRevealBlock {
-    top: 0.06em;
-    bottom: 0.06em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .brandStoryRevealBlock {
-    display: none;
-  }
-
-  .brandStoryRevealContent {
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-}
 
 /* =========================================
    PRODUCT SHOWCASE — HORIZONTAL TO CIRCLE
