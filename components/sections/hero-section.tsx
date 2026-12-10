@@ -1504,15 +1504,11 @@ function StatsMetric({
     reducedMotion ? target : 0
   );
   useEffect(() => {
-    if (reducedMotion) {
-      setDisplayValue(target);
-      return;
-    }
-    setDisplayValue(Math.round(count.get()));
+    if (reducedMotion) return;
     return count.on("change", (latest) => {
       setDisplayValue(Math.round(latest));
     });
-  }, [count, reducedMotion, target]);
+  }, [count, reducedMotion]);
   return (
     <motion.article
       className={styles.statsMetric}
@@ -1530,7 +1526,7 @@ function StatsMetric({
       </p>
       <div className={styles.statsMetricNumber}>
         <span>
-          {displayValue.toLocaleString("id-ID")}
+          {(reducedMotion ? target : displayValue).toLocaleString("id-ID")}
         </span>
         <span className={styles.statsMetricSuffix}>
           {suffix}
@@ -3997,9 +3993,7 @@ function OrderTrackingResult({
 function FooterSection() {
   const footerRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
-
-  // Tahun diperbarui setelah komponen dimuat di browser.
-  const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const [currentYear, setCurrentYear] = useState(0);
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -4331,7 +4325,7 @@ function FooterSection() {
           data-footer-reveal
         >
           <p>
-            © {currentYear ?? 2026} Bungkus Indonesia.
+            © {currentYear} Bungkus Indonesia.
             Hak cipta dilindungi.
           </p>
 
