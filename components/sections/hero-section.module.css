@@ -2860,15 +2860,13 @@
   background: transparent;
 }
 
-.teamHeader,
-.partnersHeader {
+.teamHeader {
   width: min(100% - 40px, 900px);
   margin: 0 auto clamp(42px, 5vw, 66px);
   text-align: center;
 }
 
-.teamEyebrow,
-.partnersEyebrow {
+.teamEyebrow {
   margin: 0 0 18px;
   color: #2787a4;
   font-family:
@@ -2882,8 +2880,7 @@
   text-transform: uppercase;
 }
 
-.teamHeading,
-.partnersHeading {
+.teamHeading {
   margin: 0;
   color: #142d55;
   font-family:
@@ -2896,8 +2893,7 @@
   letter-spacing: -0.075em;
 }
 
-.teamHeading em,
-.partnersHeading em {
+.teamHeading em {
   color: #2787a4;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
@@ -2905,8 +2901,7 @@
   letter-spacing: -0.065em;
 }
 
-.teamDescription,
-.partnersDescription {
+.teamDescription {
   max-width: 580px;
   margin: 22px auto 0;
   color: #657b91;
@@ -2918,8 +2913,7 @@
   line-height: 1.9;
 }
 
-.teamMarqueeViewport,
-.partnersMarqueeViewport {
+.teamMarqueeViewport {
   width: 100%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
@@ -2938,8 +2932,7 @@
   );
 }
 
-.teamMarqueeTrack,
-.partnersMarqueeTrack {
+.teamMarqueeTrack {
   display: flex;
   width: max-content;
   align-items: center;
@@ -3168,97 +3161,11 @@
    LOGOS ONLY — NO CARD BACKGROUND
 ========================================= */
 
-.partnersSection {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: clamp(88px, 9vw, 132px) 0 clamp(100px, 11vw, 154px);
-  overflow: hidden;
-  color: #142d55;
-  background: transparent;
-}
-
-.partnersHeader {
-  margin-bottom: clamp(34px, 4.5vw, 58px);
-}
-
-.partnersMarqueeStack {
-  display: grid;
-  gap: clamp(12px, 1.8vw, 22px);
-  width: 100%;
-}
-
-.partnersMarqueeViewport {
-  padding: 12px 0 18px;
-}
-
-.partnersMarqueeTrack {
-  min-height: clamp(132px, 13vw, 178px);
-}
-
-.partnersMarqueeGroup {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: clamp(34px, 4vw, 64px);
-  padding: 0 clamp(18px, 2vw, 30px);
-}
-
-.partnersTrackLeft {
-  animation: partnersMarquee 58s linear infinite;
-}
-
-.partnersTrackRight {
-  animation: partnersMarquee 64s linear infinite reverse;
-}
-
-.partnersMarqueeViewport:hover .partnersMarqueeTrack {
-  animation-play-state: paused;
-}
-
 /* Wrapper transparan untuk menjaga ukuran logo; bukan card. */
-.partnerLogoItem {
-  position: relative;
-  display: block;
-  flex: 0 0 auto;
-  width: clamp(160px, 16vw, 230px);
-  height: clamp(112px, 12vw, 164px);
-  overflow: visible;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.partnerLogoImage {
-  display: block;
-  object-fit: contain;
-  object-position: center;
-  padding: 5px;
-  transition:
-    transform 0.4s ease,
-    opacity 0.4s ease;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.partnerLogoItem:hover .partnerLogoImage {
-  transform: scale(1.045);
-}
 
 /* ANIMATION */
 
 @keyframes teamMarquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes partnersMarquee {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -3275,38 +3182,25 @@
     width: 278px;
     height: 390px;
   }
-
-  .partnerLogoItem {
-    width: 184px;
-    height: 142px;
-  }
-
-  .partnersMarqueeTrack {
-    min-height: 154px;
-  }
 }
 
 /* MOBILE */
 
 @media (max-width: 767px) {
-  .teamSection,
-  .partnersSection {
+  .teamSection {
     padding-top: 76px;
   }
 
-  .teamHeader,
-  .partnersHeader {
+  .teamHeader {
     width: calc(100% - 40px);
     margin-bottom: 34px;
   }
 
-  .teamHeading,
-  .partnersHeading {
+  .teamHeading {
     font-size: clamp(40px, 10vw, 58px);
   }
 
-  .teamDescription,
-  .partnersDescription {
+  .teamDescription {
     max-width: 440px;
     margin-top: 17px;
     font-size: 12px;
@@ -3339,35 +3233,12 @@
   .teamCardCopy p {
     font-size: 12px;
   }
-
-  .partnersMarqueeStack {
-    gap: 8px;
-  }
-
-  .partnersMarqueeViewport {
-    padding: 8px 0 12px;
-  }
-
-  .partnersMarqueeGroup {
-    gap: 28px;
-    padding: 0 14px;
-  }
-
-  .partnersMarqueeTrack {
-    min-height: 126px;
-  }
-
-  .partnerLogoItem {
-    width: 144px;
-    height: 112px;
-  }
 }
 
 /* ACCESSIBILITY: RESPECT REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
-  .teamMarqueeViewport,
-  .partnersMarqueeViewport {
+  .teamMarqueeViewport {
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-mask-image: none;
@@ -3375,25 +3246,22 @@
     scrollbar-width: none;
   }
 
-  .teamMarqueeViewport::-webkit-scrollbar,
-  .partnersMarqueeViewport::-webkit-scrollbar {
+  .teamMarqueeViewport::-webkit-scrollbar {
     display: none;
   }
 
-  .teamMarqueeTrack,
-  .partnersMarqueeTrack {
+  .teamMarqueeTrack {
     animation: none !important;
     transform: none !important;
   }
 
-  .teamMarqueeGroup[aria-hidden="true"],
-  .partnersMarqueeGroup[aria-hidden="true"] {
+  .teamMarqueeGroup[aria-hidden="true"] {
     display: none;
   }
 
   .teamCard,
-  .teamPortraitImage,
-  .partnerLogoImage {
+
+  .teamPortraitImage {
     transition: none;
   }
 }
