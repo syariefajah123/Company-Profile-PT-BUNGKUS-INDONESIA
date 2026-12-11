@@ -38,6 +38,7 @@ import OurCapabilities from "@/COMPANY_PROFILE/OurCapabilities/OurCapabilities";
 import MeetOurTeam from "@/COMPANY_PROFILE/MeetOurTeam/MeetOurTeam";
 import Footer from "@/COMPANY_PROFILE/Footer/Footer";
 import ProductShowcase, { PRODUCTS } from "@/COMPANY_PROFILE/ProductShowcase/ProductShowcase";
+import FinalCta from "@/COMPANY_PROFILE/FinalCta/FinalCta";
 gsap.registerPlugin(ScrollTrigger, useGSAP, SplitText);
 const vertexShader = `
 attribute vec2 a_position;
@@ -575,7 +576,7 @@ const CONTACT_WHATSAPP = "6288296573991";
 const CONTACT_EMAIL = "sh441963@gmail.com";
 const CONTACT_MAPS = "https://maps.app.goo.gl/tT9jSn4cHMRnWgee6";
 
-type VariableHoverTextProps = {
+export type VariableHoverTextProps = {
   text: string;
   className?: string;
 };
@@ -657,71 +658,6 @@ function GlitchIcon({
         className={`${styles.glitchIconLayer} ${styles.glitchIconLayerB}`}
       />
     </span>
-  );
-}
-
-
-function FinalCtaSection({
-  onTrackOrder,
-}: {
-  onTrackOrder: (trigger: HTMLButtonElement) => void;
-}) {
-  const prefersReducedMotion = useReducedMotion();
-  const marqueeText = "EVERY STEP · EVERY UPDATE · EVERY ORDER · ".repeat(8);
-
-  return (
-    <section
-      id="final-cta"
-      className={styles.finalCtaSection}
-      aria-labelledby="final-cta-heading"
-    >
-      <div className={styles.finalCtaMarquee} aria-hidden="true">
-        <div
-          className={`${styles.finalCtaMarqueeTrack} ${
-            prefersReducedMotion ? styles.finalCtaMarqueeStatic : ""
-          }`}
-        >
-          <span>{marqueeText}</span>
-          <span>{marqueeText}</span>
-        </div>
-      </div>
-
-      <div className={styles.finalCtaContent}>
-        <h2
-          id="final-cta-heading"
-          className={styles.finalCtaHeading}
-        >
-          <span className={styles.finalCtaHeadingLine}>
-            <VariableHoverText text="TRACK YOUR" />
-          </span>
-          <span className={styles.finalCtaHeadingLine}>
-            <VariableHoverText
-              text="ORDER."
-              className={styles.finalCtaAccent}
-            />
-          </span>
-        </h2>
-
-        <p className={styles.finalCtaNote}>
-          Setiap pesanan memiliki proses. Pantau perkembangan
-          pesanan Anda bersama Bungkus Indonesia.
-        </p>
-
-        <button
-          type="button"
-          className={styles.finalCtaButton}
-          onClick={(event) => onTrackOrder(event.currentTarget)}
-        >
-          <Package size={19} aria-hidden="true" />
-          <span>Lacak Pesanan Anda</span>
-          <ArrowUpRight size={19} aria-hidden="true" />
-        </button>
-
-        <p className={styles.finalCtaFootnote}>
-          Siapkan nomor Sales Order (SO) untuk memulai pelacakan pesanan.
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -2107,7 +2043,8 @@ const trackingTriggerRef = useRef<HTMLElement | null>(null);
 {/* CLIENT TESTIMONIALS */}
 <ClientTestimonials />
 
-<FinalCtaSection
+<FinalCta
+  VariableHoverText={VariableHoverText}
   onTrackOrder={(trigger) => {
     trackingTriggerRef.current = trigger;
     openTrackingModal();
