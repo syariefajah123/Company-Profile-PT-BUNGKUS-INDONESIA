@@ -718,7 +718,7 @@
 
 /* =========================================
    OUR PARTNERS
-   LOGOS ONLY — NO CARD BACKGROUND
+   LOGOS ONLY â€” NO CARD BACKGROUND
 ========================================= */
 
 /* Wrapper transparan untuk menjaga ukuran logo; bukan card. */
@@ -729,7 +729,411 @@
 
 /* MOBILE */
 
-/* ACCESSIBILITY — REDUCED MOTION */
+/* ACCESSIBILITY â€” REDUCED MOTION */
+
+
+
+
+/* =====================================================
+   CLIENT TESTIMONIALS
+   ASYMMETRIC EDITORIAL CAROUSEL â€” BUNGKUS INDONESIA
+   Keeps the existing shared WebGL / aurora background.
+===================================================== */
+
+.variableHoverText {
+  display: inline;
+  white-space: inherit;
+}
+
+.variableHoverText > span {
+  display: inline-block;
+  font: inherit;
+  font-variation-settings: "wght" 650;
+  transform: translate3d(0, 0, 0);
+  transform-origin: 50% 75%;
+  transition:
+    font-weight 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    font-variation-settings 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+  will-change: font-variation-settings, transform;
+}
+
+.variableHoverText:hover > span {
+  font-weight: var(--hover-weight, 900);
+  font-variation-settings: "wght" var(--hover-weight, 900);
+  transform:
+    translate3d(0, var(--hover-lift, -2px), 0)
+    rotate(var(--hover-tilt, 0deg));
+  transition-delay: var(--hover-delay, 0ms);
+}
+
+.glitchIcon {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 1.45em;
+  height: 1.45em;
+  place-items: center;
+  color: currentColor;
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.glitchIconMain,
+.glitchIconLayer {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.glitchIconMain {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.glitchIconLayer {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.glitchIconLayerA {
+  color: #2787a4;
+}
+
+.glitchIconLayerB {
+  color: #9bdce9;
+}
+
+.trackingModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+
+  /* dibuat full solid supaya background belakang tidak terlihat */
+  background:
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.98) 22%,
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 8% 68%,
+      rgba(75, 133, 184, 0.24) 0%,
+      rgba(111, 166, 207, 0.16) 34%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 91% 25%,
+      rgba(66, 128, 181, 0.22) 0%,
+      rgba(126, 178, 211, 0.14) 38%,
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 82% 91%,
+      rgba(105, 177, 215, 0.20) 0%,
+      rgba(173, 211, 232, 0.12) 38%,
+      transparent 62%
+    ),
+    linear-gradient(
+      135deg,
+      #f7fafc 0%,
+      #e8f2f9 48%,
+      #f5f9fc 100%
+    );
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: trackingBackdropIn 0.3s ease both;
+}
+
+.trackingModalDialog {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 510px);
+  max-height: calc(100svh - 36px);
+  padding: clamp(28px, 5vw, 45px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 29px;
+
+  /* background modal dibuat opaque, tidak tembus */
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.99),
+      rgba(244, 250, 253, 0.99)
+    );
+
+  box-shadow:
+    0 28px 90px rgba(16, 45, 74, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: trackingModalIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trackingModalDialog::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  right: -100px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(69, 171, 205, 0.10),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.trackingModalClose {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(40, 88, 117, 0.12);
+  border-radius: 50%;
+  color: #48647a;
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.trackingModalClose:hover {
+  transform: rotate(90deg);
+  color: #17345d;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.trackingModalIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 23px;
+  border: 1px solid rgba(39, 135, 164, 0.16);
+  border-radius: 18px;
+  color: #2787a4;
+  background: rgba(255, 255, 255, 0.60);
+  box-shadow: 0 8px 24px rgba(39, 135, 164, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.trackingModalEyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #2787a4;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.19em;
+}
+
+.trackingModalTitle {
+  max-width: 420px;
+  margin: 0;
+  color: #17345d;
+  font-family: var(--font-geist-sans, Arial), Helvetica, sans-serif;
+  font-size: clamp(31px, 5vw, 43px);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+}
+
+.trackingModalDescription {
+  max-width: 390px;
+  margin: 15px 0 0;
+  color: #71889d;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.trackingModalForm {
+  display: grid;
+  gap: 12px;
+  margin-top: 29px;
+}
+
+.trackingModalLabel {
+  color: #405f7e;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.trackingModalInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 16px;
+  border: 1px solid rgba(122, 168, 192, 0.25);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.68);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.trackingModalInputWrap:focus-within {
+  border-color: rgba(39, 135, 164, 0.70);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 0 4px rgba(39, 135, 164, 0.075), 0 8px 25px rgba(39, 135, 164, 0.07);
+}
+
+.trackingModalInputIcon {
+  flex: 0 0 auto;
+  color: #2787a4;
+}
+
+.trackingModalInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 55px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: #17345d;
+  background: transparent;
+  font-family: var(--font-geist-sans, Arial), Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.trackingModalInput::placeholder {
+  color: #9aafbf;
+  font-weight: 400;
+}
+
+.trackingModalSubmit {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 57px;
+  margin-top: 5px;
+  padding: 13px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 15px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #17345d 0%, #236d91 60%, #2787a4 100%);
+  font-family: var(--font-geist-sans, Arial), Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(28, 79, 117, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.3s ease;
+}
+
+.trackingModalSubmit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(108deg, transparent 25%, rgba(255, 255, 255, 0.30) 48%, transparent 70%);
+  transform: translateX(-125%);
+  pointer-events: none;
+}
+
+.trackingModalSubmit > * {
+  position: relative;
+  z-index: 1;
+}
+
+.trackingModalSubmit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(28, 79, 117, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.trackingModalSubmit:hover:not(:disabled)::before {
+  transform: translateX(125%);
+  transition: transform 0.8s ease;
+}
+
+.trackingModalSubmit:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.trackingModalMessage {
+  margin: 5px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(39, 135, 164, 0.17);
+  border-radius: 12px;
+  color: #236d91;
+  background: rgba(39, 135, 164, 0.07);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.trackingModalHint {
+  margin: 22px 0 0;
+  color: #91a5b7;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@keyframes trackingBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes trackingModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .trackingModalBackdrop {
+    padding: 14px;
+  }
+
+  .trackingModalDialog {
+    padding: 29px 21px;
+    border-radius: 23px;
+  }
+
+  .trackingModalTitle {
+    font-size: 33px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variableHoverText > span,
+  .glitchIconMain {
+    transition: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .trackingModalBackdrop,
@@ -743,10 +1147,3 @@
     transition: none;
   }
 }
-
-
-/* =====================================================
-   CLIENT TESTIMONIALS
-   ASYMMETRIC EDITORIAL CAROUSEL — BUNGKUS INDONESIA
-   Keeps the existing shared WebGL / aurora background.
-===================================================== */
