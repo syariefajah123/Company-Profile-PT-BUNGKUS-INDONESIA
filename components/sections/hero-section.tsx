@@ -34,13 +34,17 @@ import MeetOurTeam from "@/COMPANY_PROFILE/MeetOurTeam/MeetOurTeam";
 import Footer from "@/COMPANY_PROFILE/Footer/Footer";
 import ProductShowcase, { PRODUCTS } from "@/COMPANY_PROFILE/ProductShowcase/ProductShowcase";
 import FinalCta from "@/COMPANY_PROFILE/FinalCta/FinalCta";
-import Contact, {
-  type GlitchIconProps,
-  type VariableHoverTextProps,
-} from "@/COMPANY_PROFILE/Contact/Contact";
+import Contact from "@/COMPANY_PROFILE/Contact/Contact";
+import type {
+  GlitchIconProps,
+  VariableHoverTextProps,
+} from "@/COMPANY_PROFILE/HeroSection/HeroSection";
 import { type TrackingOrderRecord } from "@/COMPANY_PROFILE/OrderTracking/OrderTrackingResult";
 
-export type { VariableHoverTextProps } from "@/COMPANY_PROFILE/Contact/Contact";
+export type {
+  GlitchIconProps,
+  VariableHoverTextProps,
+} from "@/COMPANY_PROFILE/HeroSection/HeroSection";
 gsap.registerPlugin(ScrollTrigger, useGSAP, SplitText);
 const vertexShader = `
 attribute vec2 a_position;

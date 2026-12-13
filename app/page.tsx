@@ -1,4 +1,4 @@
-import HeroSection from "@/components/sections/hero-section";
+import HeroSection from "@/COMPANY_PROFILE/HeroSection/HeroSection";
 
 
 export default function Home() {

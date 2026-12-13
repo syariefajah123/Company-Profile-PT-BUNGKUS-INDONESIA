@@ -9,30 +9,15 @@ import {
   MapPin,
   MessageCircle,
   Send,
-  type LucideIcon,
 } from "lucide-react";
 import OrderTrackingResult, {
   type TrackingOrderRecord,
 } from "@/COMPANY_PROFILE/OrderTracking/OrderTrackingResult";
+import type {
+  GlitchIconProps,
+  VariableHoverTextProps,
+} from "@/COMPANY_PROFILE/HeroSection/HeroSection";
 import styles from "./Contact.module.css";
-
-export type VariableHoverTextProps = {
-  text: string;
-  className?: string;
-};
-
-export type GlitchIconProps = {
-  Icon: LucideIcon;
-  size?: number;
-  className?: string;
-  classNames?: {
-    root?: string;
-    main?: string;
-    layer?: string;
-    layerA?: string;
-    layerB?: string;
-  };
-};
 
 type ContactProps = {
   trackingOrder: TrackingOrderRecord | null;

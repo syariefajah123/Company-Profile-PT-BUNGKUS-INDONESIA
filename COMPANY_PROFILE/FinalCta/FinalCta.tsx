@@ -3,7 +3,7 @@
 import type { ComponentType } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Package } from "lucide-react";
-import type { VariableHoverTextProps } from "@/components/sections/hero-section";
+import type { VariableHoverTextProps } from "@/COMPANY_PROFILE/HeroSection/HeroSection";
 import styles from "./FinalCta.module.css";
 export default function FinalCta({
   onTrackOrder,
