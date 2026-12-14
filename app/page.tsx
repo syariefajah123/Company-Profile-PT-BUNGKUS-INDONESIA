@@ -6,7 +6,7 @@ export default function Home() {
 
   return (
     <main>
-      <HeroSection currentYear={currentYear} />
+      <HeroSection currentYear={currentYear} /> 
       
     </main>
   );
