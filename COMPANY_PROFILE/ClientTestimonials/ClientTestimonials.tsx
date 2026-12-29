@@ -1,46 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { createClient } from "@/lib/supabase/client";
 
 import styles from "./ClientTestimonials.module.css";
 // =============================================
 
-const CLIENT_TESTIMONIALS = [
-  {
-    id: "makanan-nusantara",
-    company: "PT Makanan Nusantara",
-    quote:
-      "Bungkus Indonesia telah menjadi mitra kemasan kami selama 5 tahun. Kualitas produk dan layanan mereka sangat konsisten.",
-    author: "Budi Santoso",
-    role: "Procurement Manager",
-    initials: "B",
-  },
-  {
-    id: "dapur-mama-siti",
-    company: "Dapur Mama Siti",
-    quote:
-      "Sebagai UMKM, kami sangat terbantu dengan MOQ yang fleksibel dan harga yang kompetitif dari Bungkus Indonesia.",
-    author: "Siti Rahayu",
-    role: "Owner",
-    initials: "S",
-  },
-  {
-    id: "berkah-snacks",
-    company: "CV Berkah Snacks",
-    quote:
-      "Proses custom branding sangat mudah dan hasilnya memuaskan. Tim mereka sangat responsif dan profesional.",
-    author: "Ahmad Wijaya",
-    role: "Marketing Director",
-    initials: "A",
-  },
-] as const;
+interface ClientTestimonial {
+  id: string;
+  company: string;
+  quote: string;
+  author: string;
+  role: string;
+  logo_url: string | null;
+}
 
 export default function ClientTestimonials() {
+  const supabase = useMemo(() => createClient(), []);
+  const [testimonials, setTestimonials] = useState<ClientTestimonial[]>([]);
+  const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -57,8 +41,35 @@ export default function ClientTestimonials() {
   const numberX = useTransform(springX, [-500, 500], [-17, 17]);
   const numberY = useTransform(springY, [-350, 350], [-10, 10]);
 
-  const current = CLIENT_TESTIMONIALS[activeIndex];
-  const total = CLIENT_TESTIMONIALS.length;
+  useEffect(() => {
+    let isCurrent = true;
+
+    async function loadTestimonials() {
+      try {
+        const { data, error } = await supabase
+          .from("testimonials")
+          .select("id, author, role, company, quote, logo_url")
+          .order("id", { ascending: true });
+
+        if (error) throw error;
+        if (isCurrent) setTestimonials(data ?? []);
+      } catch (error) {
+        console.error("Gagal mengambil testimonial Company Profile:", error);
+        if (isCurrent) setTestimonials([]);
+      } finally {
+        if (isCurrent) setLoading(false);
+      }
+    }
+
+    void loadTestimonials();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [supabase]);
+
+  const total = testimonials.length;
+  const current = testimonials[activeIndex];
   const currentNumber = String(activeIndex + 1).padStart(2, "0");
 
   const goNext = () => {
@@ -105,7 +116,11 @@ export default function ClientTestimonials() {
         }
       );
     },
-    { scope: sectionRef }
+    {
+      scope: sectionRef,
+      dependencies: [total],
+      revertOnUpdate: true,
+    }
   );
 
   // Reuse the same SplitText line-mask + sliding block technique already
@@ -196,7 +211,7 @@ export default function ClientTestimonials() {
     },
     {
       scope: sectionRef,
-      dependencies: [activeIndex, prefersReducedMotion],
+      dependencies: [activeIndex, prefersReducedMotion, total],
       revertOnUpdate: true,
     }
   );
@@ -218,6 +233,15 @@ export default function ClientTestimonials() {
     mouseX.set(0);
     mouseY.set(0);
   };
+
+  if (loading || !current) return null;
+
+  const initials = current.author
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
 
   return (
     <section
@@ -305,9 +329,21 @@ export default function ClientTestimonials() {
                     delay: prefersReducedMotion ? 0 : 0.12,
                   }}
                 >
-                  <span className={styles.testimonialAvatar} aria-hidden="true">
-                    {current.initials}
-                  </span>
+                  {current.logo_url ? (
+                    <Image
+                      src={current.logo_url}
+                      alt=""
+                      width={58}
+                      height={58}
+                      unoptimized
+                      className={`${styles.testimonialAvatar} ${styles.testimonialAvatarImage}`}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <span className={styles.testimonialAvatar} aria-hidden="true">
+                      {initials}
+                    </span>
+                  )}
                   <span className={styles.testimonialAuthorDivider} />
                   <span className={styles.testimonialAuthorCopy}>
                     <strong>{current.author}</strong>

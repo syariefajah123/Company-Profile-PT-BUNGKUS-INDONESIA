@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --font-sans: Arial, "Helvetica Neue", sans-serif;
   color-scheme: light;
   background: #f5f8fb;
   color: #142d55;

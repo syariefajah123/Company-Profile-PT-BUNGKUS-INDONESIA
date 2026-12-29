@@ -1,0 +1,878 @@
+/* ============================================
+   BUNGKUS INDONESIA
+   PARTNER IMAGE CROPPER
+============================================ */
+
+/* ============================================
+   MODAL
+============================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+
+  width: min(940px, calc(100% - 40px));
+
+  height: fit-content;
+
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+
+  margin: auto;
+  padding: 26px;
+
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #f2f8fc,
+    #e0edf5
+  );
+
+  color: #142d55;
+
+  font-family: inherit;
+
+  box-shadow:
+    0 28px 90px rgba(20, 45, 85, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  scrollbar-width: thin;
+  scrollbar-color: #b0c8d7 transparent;
+}
+
+.modal[open] {
+  animation: modalReveal 0.25s ease;
+}
+
+.modal::backdrop {
+  background: rgba(13, 35, 54, 0.48);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.modal,
+.modal * {
+  box-sizing: border-box;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+
+.header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
+}
+
+.headerContent {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.headerIcon {
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+
+  color: #2787a4;
+
+  background: linear-gradient(
+    145deg,
+    #e5f4f9,
+    #d1e8f0
+  );
+}
+
+.header h2 {
+  margin: 0;
+
+  color: #183c58;
+
+  font-size: 22px;
+  font-weight: 750;
+
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  margin: 6px 0 0;
+
+  color: #7890a1;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   CLOSE BUTTON
+============================================ */
+
+.closeButton {
+  display: grid;
+
+  place-items: center;
+
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  color: #52758a;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: #ffffff;
+
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   MAIN CONTENT
+============================================ */
+
+.content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.45fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 22px;
+}
+
+/* ============================================
+   CROP SECTION
+============================================ */
+
+.cropSection {
+  display: grid;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+.sectionHeading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 30px;
+}
+
+.sectionHeading h3,
+.previewSection h3 {
+  margin: 0;
+
+  color: #244a64;
+
+  font-size: 15px;
+  font-weight: 750;
+
+  line-height: 1.4;
+}
+
+.ratioBadge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 30px;
+  min-height: 27px;
+
+  padding: 5px 8px;
+
+  border: 1px solid rgba(39, 135, 164, 0.12);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  color: #2787a4;
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* ============================================
+   CROP AREA
+============================================ */
+
+.cropArea {
+  position: relative;
+
+  width: 100%;
+
+  height: clamp(235px, 42vh, 350px);
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(117, 159, 185, 0.28);
+  border-radius: 17px;
+
+  background-color: #c6d8e2;
+
+  background-image: conic-gradient(
+    #aebfcb 25%,
+    transparent 0 50%,
+    #aebfcb 0 75%,
+    transparent 0
+  );
+
+  background-size: 20px 20px;
+
+  isolation: isolate;
+}
+
+/* ============================================
+   IMAGE CONTROLS
+============================================ */
+
+.controls {
+  display: grid;
+
+  gap: 14px;
+
+  padding: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.zoomHeader {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.zoomHeader label {
+  color: #365c74;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.zoomHeader strong {
+  color: #2787a4;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.zoomControls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.zoomButton {
+  display: grid;
+
+  place-items: center;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #527d97;
+
+  cursor: pointer;
+}
+
+.zoomSlider {
+  flex: 1;
+
+  min-width: 0;
+
+  height: 5px;
+
+  margin: 0;
+
+  accent-color: #2787a4;
+
+  cursor: pointer;
+}
+
+/* ============================================
+   ROTATE AND RESET BUTTONS
+============================================ */
+
+.controlActions {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding-top: 14px;
+
+  border-top: 1px solid rgba(91, 132, 159, 0.13);
+}
+
+.controlButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 36px;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  color: #416780;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.controlButton:hover:not(:disabled) {
+  background: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   LIVE PREVIEW
+============================================ */
+
+.previewSection {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+
+  padding: 19px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.previewSection h3 {
+  width: 100%;
+}
+
+/* ============================================
+   SQUARE PREVIEW FRAME
+============================================ */
+
+.previewFrame {
+  position: relative;
+
+  width: 100%;
+  max-width: 320px;
+
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(117, 159, 185, 0.28);
+  border-radius: 15px;
+
+  background-color: #e5eef4;
+
+  background-image: conic-gradient(
+    #ccdce7 25%,
+    transparent 0 50%,
+    #ccdce7 0 75%,
+    transparent 0
+  );
+
+  background-size: 18px 18px;
+}
+
+/* ============================================
+   ACTUAL CROPPED IMAGE
+
+   Preview canvas menggunakan area crop
+   yang sama dengan gambar hasil akhir.
+============================================ */
+
+.previewCanvas {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+
+  user-select: none;
+}
+
+/* ============================================
+   PARTNER NAME
+============================================ */
+
+.partnerName {
+  display: block;
+
+  max-width: 100%;
+
+  color: #315b74;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+.previewRatio {
+  color: #8499a8;
+
+  font-size: 11px;
+
+  text-align: center;
+}
+
+/* ============================================
+   LOADING STATE
+============================================ */
+
+.loadingState {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  color: #315b74;
+
+  font-size: 12px;
+
+  text-align: center;
+
+  background: rgba(235, 245, 252, 0.7);
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+/* ============================================
+   ERROR MESSAGE
+============================================ */
+
+.errorMessage {
+  margin-top: 16px;
+
+  padding: 12px 15px;
+
+  border: 1px solid rgba(185, 75, 95, 0.16);
+  border-radius: 12px;
+
+  background: rgba(255, 230, 235, 0.8);
+
+  color: #b94b5f;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 22px;
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(91, 132, 159, 0.15);
+}
+
+.cancelButton,
+.applyButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 41px;
+
+  padding: 10px 20px;
+
+  border-radius: 11px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cancelButton {
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  background: rgba(255, 255, 255, 0.65);
+
+  color: #456981;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.applyButton {
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    135deg,
+    #2787a4,
+    #225a79
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 7px 20px rgba(39, 135, 164, 0.18);
+}
+
+.applyButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(39, 135, 164, 0.28);
+}
+
+/* ============================================
+   DISABLED STATE
+============================================ */
+
+.closeButton:disabled,
+.controlButton:disabled,
+.zoomButton:disabled,
+.zoomSlider:disabled,
+.cancelButton:disabled,
+.applyButton:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+/* ============================================
+   FOCUS
+============================================ */
+
+.closeButton:focus-visible,
+.controlButton:focus-visible,
+.zoomButton:focus-visible,
+.zoomSlider:focus-visible,
+.cancelButton:focus-visible,
+.applyButton:focus-visible {
+  outline: 2px solid #2787a4;
+
+  outline-offset: 3px;
+}
+
+/* ============================================
+   ANIMATION
+============================================ */
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   RESPONSIVE TABLET
+============================================ */
+
+@media (max-width: 767px) {
+  .modal {
+    width: calc(100% - 28px);
+
+    max-height: calc(100dvh - 28px);
+
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .cropArea {
+    height: clamp(250px, 40vh, 340px);
+  }
+
+  .previewFrame {
+    max-width: 280px;
+  }
+
+  .header h2 {
+    font-size: 19px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE MOBILE
+============================================ */
+
+@media (max-width: 480px) {
+  .modal {
+    width: calc(100% - 20px);
+
+    max-height: calc(100dvh - 20px);
+
+    padding: 15px;
+
+    border-radius: 18px;
+  }
+
+  .header {
+    gap: 8px;
+
+    margin-bottom: 19px;
+  }
+
+  .headerContent {
+    gap: 10px;
+  }
+
+  .headerIcon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 11px;
+  }
+
+  .header h2 {
+    font-size: 17px;
+  }
+
+  .header p {
+    font-size: 11px;
+  }
+
+  .closeButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cropArea {
+    height: clamp(220px, 38vh, 280px);
+
+    border-radius: 13px;
+  }
+
+  .controls {
+    padding: 13px;
+  }
+
+  .controlActions {
+    gap: 6px;
+  }
+
+  .controlButton {
+    flex: 1;
+
+    padding: 8px;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+  }
+
+  .previewSection {
+    padding: 15px;
+  }
+
+  .previewFrame {
+    max-width: 240px;
+  }
+
+  .footer {
+    gap: 8px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+
+  .cancelButton,
+  .applyButton {
+    flex: 1;
+
+    padding: 10px;
+  }
+}
+
+/* ============================================
+   SHORT SCREEN
+============================================ */
+
+@media (min-width: 768px) and (max-height: 750px) {
+  .modal {
+    padding: 20px;
+  }
+
+  .header {
+    margin-bottom: 16px;
+  }
+
+  .cropArea {
+    height: clamp(200px, 36vh, 270px);
+  }
+
+  .previewFrame {
+    max-width: 260px;
+  }
+
+  .footer {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] {
+    animation: none;
+  }
+
+  .closeButton,
+  .controlButton,
+  .cancelButton,
+  .applyButton {
+    transition: none;
+  }
+}

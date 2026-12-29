@@ -1,0 +1,1100 @@
+/* ============================================
+   BUNGKUS INDONESIA
+   PREMIUM PRODUCT MANAGEMENT
+============================================ */
+
+/* 01. PAGE LAYOUT */
+
+.headingArea {
+  display: grid;
+  gap: 12px;
+}
+
+.statCard {
+  min-height: 170px;
+  padding: 23px;
+}
+
+/* 02. TABLE HEADER & SEARCH */
+
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(130px, 200px)
+    minmax(130px, 170px);
+
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  gap: 10px;
+
+  padding: 0 15px;
+  min-height: 46px;
+
+  color: #56728a;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.46);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.searchBox:focus-within {
+  background: rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 0 0 3px rgba(67, 138, 183, 0.12);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  color: #173b5d;
+}
+
+.searchBox input:focus-visible {
+  outline: none;
+}
+
+.searchBox input::placeholder {
+  color: #7896ad;
+}
+
+.filterInput {
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 13px;
+
+  color: #315b7a;
+
+  background: rgba(255, 255, 255, 0.50);
+
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  box-shadow: inset 0 1px 2px #ffffff;
+}
+
+/* 03. PRODUCT TABLE */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.productTable {
+  width: 100%;
+  min-width: 780px;
+
+  border-collapse: collapse;
+
+  text-align: left;
+}
+
+.productTable thead {
+  background: rgba(209, 229, 243, 0.38);
+}
+
+.productTable th {
+  padding: 15px 14px;
+
+  color: #52748d;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.productTable th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.productTable th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.productTable td {
+  padding: 17px 14px;
+
+  border-bottom: 1px solid rgba(98, 138, 167, 0.12);
+
+  color: #315b7a;
+
+  font-size: 12px;
+
+  vertical-align: middle;
+}
+
+.productTable tbody tr {
+  transition: background 0.3s ease;
+}
+
+.productTable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.productTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================
+   04. FULL BLEED PRODUCT THUMBNAIL
+============================================ */
+
+.productInfo {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.productImage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 5px 15px rgba(45, 100, 145, 0.08),
+    inset 0 1px 2px #ffffff;
+}
+
+.thumbnail {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 0;
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  border: 0;
+  border-radius: 0;
+
+  transition: transform 0.4s ease;
+}
+
+.productInfo:hover .thumbnail {
+  transform: scale(1.08);
+}
+
+.productText {
+  min-width: 0;
+  max-width: 280px;
+}
+
+.productText strong {
+  display: block;
+
+  color: #173b5d;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.productText p {
+  display: -webkit-box;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+
+  margin: 5px 0 0;
+
+  color: #69879d;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* 05. STATUS BADGES */
+
+.activeBadge,
+.inactiveBadge {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  white-space: nowrap;
+}
+
+.activeBadge {
+  color: #237a5d;
+
+  background: rgba(193, 233, 216, 0.65);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.inactiveBadge {
+  color: #687d8c;
+
+  background: rgba(213, 225, 234, 0.75);
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.activeBadge > span,
+.inactiveBadge > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+
+.activeBadge > span {
+  background: #319b75;
+}
+
+.inactiveBadge > span {
+  background: #8b9daa;
+}
+
+/* 06. TABLE ACTIONS */
+
+.actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.iconButton,
+.deleteButton,
+.closeButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.40);
+
+  color: #438ab7;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.95);
+
+  transform: translateY(-2px);
+
+  color: #173b5d;
+}
+
+.deleteButton {
+  color: #b94b5f;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: rgba(255, 221, 228, 0.85);
+
+  transform: translateY(-2px);
+}
+
+.closeButton {
+  margin-left: auto;
+
+  width: 28px;
+  height: 28px;
+
+  background: transparent;
+
+  border: none;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* 07. LOADING & SUCCESS */
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 230px;
+
+  gap: 15px;
+
+  color: #56728a;
+
+  font-size: 13px;
+
+  text-align: center;
+}
+
+.loadingState p {
+  margin: 0;
+}
+
+.successMessage {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 14px;
+
+  background: rgba(214, 244, 228, 0.85);
+
+  color: #237a5d;
+
+  font-size: 12px;
+}
+
+/* 08. PRODUCT FORM */
+
+.formFieldset {
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+
+  border: none;
+}
+
+.formGrid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 20px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formFields {
+  display: grid;
+
+  gap: 20px;
+
+  margin-top: 25px;
+}
+
+.formLabel {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 9px;
+
+  color: #315b7a;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.formLabel small {
+  color: #7891a4;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.formInput,
+.formTextarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.52);
+
+  box-shadow: inset 0 1px 2px #ffffff;
+
+  color: #173b5d;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.formInput:focus,
+.formTextarea:focus {
+  border-color: #9ac5e3;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  box-shadow:
+    0 0 0 3px rgba(67, 138, 183, 0.10);
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder {
+  color: #8ba2b5;
+}
+
+.formTextarea {
+  min-height: 145px;
+
+  resize: vertical;
+
+  font-family: inherit;
+  line-height: 1.75;
+}
+
+/* ============================================
+   09. FULL BLEED IMAGE PREVIEW
+============================================ */
+
+.imagePreview {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  box-sizing: border-box;
+
+  margin: 22px 0 15px;
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.60);
+
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+
+.previewImage {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 0;
+
+  animation: imageReveal 0.4s ease both;
+}
+
+.previewEmpty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  color: #8baec6;
+
+  font-size: 12px;
+}
+
+.removePreview {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  z-index: 5;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  color: #315b7a;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 4px 15px rgba(45, 100, 145, 0.12);
+
+  cursor: pointer;
+}
+
+/* 10. UPLOAD AREA */
+
+.uploadArea {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 135px;
+
+  padding: 20px;
+
+  border: 1px dashed #9bbfd8;
+  border-radius: 16px;
+
+  background: rgba(213, 234, 248, 0.27);
+
+  color: #438ab7;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.uploadArea:hover,
+.uploadArea:focus-within {
+  border-color: #438ab7;
+
+  background: rgba(255, 255, 255, 0.50);
+}
+
+.uploadArea strong {
+  color: #315b7a;
+
+  font-size: 13px;
+}
+
+.uploadArea > span {
+  font-size: 11px;
+
+  color: #7891a4;
+}
+
+.fileInput {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+}
+
+.fileInformation {
+  overflow-wrap: anywhere;
+
+  margin: 12px 0 0;
+
+  color: #56728a;
+
+  font-size: 11px;
+}
+
+/* 11. PUBLICATION SETTINGS */
+
+.publicationSettings {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 25px;
+
+  margin-top: 25px;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  min-height: 65px;
+}
+
+.switchRow strong {
+  display: block;
+
+  font-size: 13px;
+
+  color: #173b5d;
+}
+
+.switchRow p {
+  margin: 5px 0 0;
+
+  color: #69879d;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.switch {
+  position: relative;
+
+  display: inline-block;
+
+  width: 46px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  opacity: 0;
+
+  cursor: pointer;
+}
+
+.switchTrack {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 999px;
+
+  background: #a9c0d0;
+
+  pointer-events: none;
+
+  transition: background 0.3s ease;
+}
+
+.switchTrack::after {
+  content: "";
+
+  position: absolute;
+
+  top: 3px;
+  left: 3px;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 6px rgba(23, 59, 93, 0.18);
+
+  transition: transform 0.3s ease;
+}
+
+.switch input:checked + .switchTrack {
+  background: #329c77;
+}
+
+.switch input:checked + .switchTrack::after {
+  transform: translateX(20px);
+}
+
+.switch input:focus-visible + .switchTrack {
+  outline: 2px solid #438ab7;
+  outline-offset: 3px;
+}
+
+/* 12. FORM ACTIONS */
+
+.formActions {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.cancelButton,
+.dangerButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 43px;
+
+  padding: 12px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.50);
+
+  color: #315b7a;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.cancelButton:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.dangerButton {
+  background: linear-gradient(
+    145deg,
+    #d16c7d,
+    #b94b5f
+  );
+
+  color: #ffffff;
+
+  border-color: transparent;
+}
+
+.dangerButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: #ac4053;
+}
+
+.savingText {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #56728a;
+
+  font-size: 12px;
+}
+
+.formFieldset button:disabled,
+.iconButton:disabled,
+.deleteButton:disabled,
+.cancelButton:disabled,
+.dangerButton:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+/* 13. DELETE DIALOG */
+
+.deleteDialog {
+  width: min(460px, calc(100% - 32px));
+
+  max-height: calc(100% - 32px);
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #f6fbff,
+    #daeaf5
+  );
+
+  color: #173b5d;
+
+  font-family: inherit;
+
+  box-shadow:
+    0 30px 90px rgba(23, 59, 93, 0.25),
+    inset 0 1px 2px #ffffff;
+}
+
+.deleteDialog[open] {
+  animation:
+    dialogReveal
+    0.3s
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deleteDialog::backdrop {
+  background: rgba(23, 59, 93, 0.22);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.dialogContent {
+  display: grid;
+
+  gap: 15px;
+
+  padding: 28px;
+}
+
+.dialogContent h2 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.dialogContent p {
+  margin: 0;
+
+  color: #56728a;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.dangerIcon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  border-radius: 15px;
+
+  background: #f8e1e6;
+
+  color: #b94b5f;
+}
+
+.dialogContent .formActions {
+  margin-top: 8px;
+}
+
+/* 14. ANIMATIONS */
+
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 15. RESPONSIVE */
+
+@media (max-width: 1024px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .publicationSettings {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .searchBox {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    gap: 9px;
+  }
+
+  .statCard {
+    min-height: 145px;
+
+    padding: 15px;
+  }
+
+  .imagePreview {
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+  }
+
+  .formGrid {
+    gap: 15px;
+  }
+
+  .formActions {
+    gap: 9px;
+  }
+
+  .dialogContent {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previewImage,
+  .deleteDialog[open] {
+    animation: none;
+  }
+
+  .thumbnail,
+  .switchTrack,
+  .switchTrack::after,
+  .uploadArea,
+  .iconButton,
+  .deleteButton {
+    transition: none;
+  }
+}

@@ -180,6 +180,11 @@
   font-weight: 650;
 }
 
+.testimonialAvatarImage {
+  object-fit: contain;
+  padding: 5px;
+}
+
 .testimonialAuthorDivider {
   display: block;
   flex: 0 0 1px;

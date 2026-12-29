@@ -1,9 +1,5 @@
 import type { Metadata } from 'next';
 import './global.css';
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Bungkusin — Solusi Kemasan untuk Bisnis',
@@ -12,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={cn("font-sans", geist.variable)}>
+    <html lang="id" className="font-sans">
       <body>{children}</body>
     </html>
   );

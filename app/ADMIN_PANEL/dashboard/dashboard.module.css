@@ -1,0 +1,1492 @@
+
+/* =============================================
+   BUNGKUS INDONESIA
+   PREMIUM LIQUID GLASS ADMIN DASHBOARD
+   ============================================= */
+
+/* =============================================
+   01. DESIGN SYSTEM
+   ============================================= */
+
+.adminRoot {
+  --admin-background: #e7f1f9;
+  --admin-text: #173b5d;
+  --admin-muted: #56728a;
+  --admin-accent: #438ab7;
+
+  --glass-blur: 26px;
+  --glass-saturation: 155%;
+  --glass-opacity: 0.52;
+  --glass-radius: 24px;
+
+  --glass-shadow:
+    0 18px 42px -20px rgba(45, 100, 145, 0.28),
+    0 3px 12px rgba(58, 112, 154, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  background: var(--admin-background);
+  color: var(--admin-text);
+
+  font-family:
+    "Plus Jakarta Sans",
+    Arial,
+    sans-serif;
+
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.adminRoot *,
+.adminRoot *::before,
+.adminRoot *::after {
+  box-sizing: border-box;
+}
+
+.adminRoot button,
+.adminRoot input {
+  font-family: inherit;
+}
+
+.adminRoot a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.adminRoot :focus-visible {
+  outline: 2px solid #438ab7;
+  outline-offset: 3px;
+}
+
+/* =============================================
+   02. BLUE SMOKE SHADER BACKGROUND
+   NO ADDITIONAL BLUR
+   ============================================= */
+
+.ambientBackground {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  opacity: 1;
+
+  background: linear-gradient(
+    135deg,
+    #f7fafc 0%,
+    #e8f2f9 48%,
+    #c7ddeb 100%
+  );
+
+  filter: none;
+  -webkit-filter: none;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ambientBackground canvas {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  visibility: hidden;
+  opacity: 1;
+
+  pointer-events: none;
+
+  filter: none;
+  -webkit-filter: none;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  transform: none;
+  mix-blend-mode: normal;
+}
+
+/* =============================================
+   03. MAIN WORKSPACE
+   ============================================= */
+
+.workspace {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 100svh;
+
+  margin: 0 auto;
+  padding: 24px 28px 40px;
+}
+
+.workspaceBody {
+  display: grid;
+
+  grid-template-columns:
+    76px minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 25px;
+  padding-top: 28px;
+}
+
+.mainContent {
+  min-width: 0;
+}
+
+/* =============================================
+   04. LIQUID GLASS MATERIAL
+   ============================================= */
+
+.glassCard {
+  --glass-x: 50%;
+  --glass-y: 0%;
+
+  position: relative;
+  isolation: isolate;
+
+  min-width: 0;
+  overflow: hidden;
+
+  padding: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: var(--glass-radius);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, var(--glass-opacity)),
+    rgba(215, 236, 249, 0.42)
+  );
+
+  -webkit-backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturation));
+
+  backdrop-filter:
+    blur(var(--glass-blur))
+    saturate(var(--glass-saturation));
+
+  box-shadow: var(--glass-shadow);
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.glassCard:hover {
+  border-color: #ffffff;
+
+  box-shadow:
+    0 24px 50px -20px rgba(45, 100, 145, 0.34),
+    0 6px 18px rgba(58, 112, 154, 0.08),
+    inset 0 1px 2px #ffffff;
+}
+
+/* Animated reflective glass edges */
+
+.glassCard::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  padding: 1.5px;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 1),
+    rgba(255, 255, 255, 0.20) 30%,
+    rgba(146, 198, 232, 0.35) 62%,
+    rgba(255, 255, 255, 0.90)
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation:
+    edgeBreathing 7s ease-in-out infinite;
+}
+
+
+
+/* Pointer-based reflection */
+
+.glassReflection {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.66),
+      rgba(208, 239, 255, 0.16) 28%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(117, 184, 224, 0.18),
+      transparent 48%
+    );
+
+  box-shadow:
+    inset 0 0 22px rgba(255, 255, 255, 0.18);
+}
+
+/* Continuous light sweep */
+
+.glassSweep {
+  position: absolute;
+
+  top: -65%;
+  left: -70%;
+
+  width: 62%;
+  height: 220%;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+
+  filter: blur(18px);
+
+  animation:
+    glassSweep 10s ease-in-out infinite;
+}
+
+.glassCard:nth-child(2n) .glassSweep {
+  animation-delay: -3s;
+}
+
+.glassCard:nth-child(3n) .glassSweep {
+  animation-delay: -6s;
+}
+
+.glassContent {
+  position: relative;
+  z-index: 2;
+
+  height: 100%;
+}
+
+/* =============================================
+   05. HEADER & BRAND
+   ============================================= */
+
+.header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(155px, 1fr)
+    auto
+    minmax(155px, 1fr);
+
+  align-items: center;
+  gap: 22px;
+}
+
+.headerBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: fit-content;
+}
+
+.headerLogo {
+  display: block;
+
+  width: 156px;
+  height: 44px;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+.headerBrand > span {
+  margin-top: 3px;
+
+  color: var(--admin-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+}
+
+/* =============================================
+   06. HORIZONTAL LIQUID GLASS NAVIGATION
+   ============================================= */
+
+.headerNavigation {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+  padding: 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(213, 234, 248, 0.52)
+  );
+
+  -webkit-backdrop-filter:
+    blur(24px) saturate(155%);
+
+  backdrop-filter:
+    blur(24px) saturate(155%);
+
+  box-shadow:
+    0 10px 28px rgba(49, 102, 146, 0.10),
+    inset 0 1px 2px #ffffff;
+}
+
+.headerTab,
+.headerTabDisabled {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+  padding: 12px 17px;
+
+  border-radius: 999px;
+  white-space: nowrap;
+
+  color: var(--admin-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.headerTab > svg,
+.headerTab > span:not(.tabIndicator) {
+  position: relative;
+  z-index: 1;
+}
+
+.headerTab:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.headerTabActive {
+  color: #ffffff !important;
+}
+
+.tabIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    145deg,
+    #34688f,
+    #173b5d
+  );
+
+  box-shadow:
+    0 4px 12px rgba(29, 71, 103, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+.headerTabDisabled {
+  opacity: 0.46;
+  cursor: default;
+}
+
+/* =============================================
+   07. ADMIN PROFILE
+   ============================================= */
+
+.profile {
+  display: flex;
+  align-items: center;
+
+  justify-self: end;
+
+  min-width: 0;
+  gap: 10px;
+}
+
+.profileAvatar {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #f2faff,
+    #c9e2f5
+  );
+
+  box-shadow:
+    0 4px 14px rgba(49, 102, 146, 0.12),
+    inset 0 1px 2px #ffffff;
+}
+
+.profileInformation {
+  display: grid;
+
+  gap: 3px;
+  min-width: 0;
+}
+
+.profileInformation strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profileInformation span {
+  display: block;
+
+  max-width: 155px;
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: var(--admin-muted);
+  font-size: 10px;
+}
+
+/* =============================================
+   08. FLOATING LIQUID GLASS SIDEBAR
+   ============================================= */
+
+.sidebar {
+  position: sticky;
+  top: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 76px;
+
+  gap: 16px;
+  padding: 12px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+
+  background: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.74),
+    rgba(214, 234, 248, 0.46)
+  );
+
+  -webkit-backdrop-filter:
+    blur(28px) saturate(160%);
+
+  backdrop-filter:
+    blur(28px) saturate(160%);
+
+  box-shadow:
+    0 18px 42px rgba(45, 100, 145, 0.12),
+    inset 0 1px 2px #ffffff;
+
+  animation:
+    dockGlow 7s ease-in-out infinite;
+}
+
+.sidebarNavigation {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.dockButton,
+.dockDisabled,
+.logoutButton {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+  border: 0;
+  border-radius: 17px;
+
+  background: transparent;
+  color: #567b98;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dockButton {
+  cursor: pointer;
+}
+
+.dockButton:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255, 255, 255, 0.60);
+  color: #173b5d;
+}
+
+.dockButtonActive {
+  color: #173b5d !important;
+}
+
+.dockIcon {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+}
+
+.dockIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    145deg,
+    #f5fbff,
+    #bfdef3
+  );
+
+  box-shadow:
+    0 5px 15px rgba(61, 130, 174, 0.16),
+    inset 0 1px 1px #ffffff;
+}
+
+.dockDisabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.sidebarDivider {
+  width: 34px;
+  height: 1px;
+
+  background: rgba(91, 135, 165, 0.18);
+}
+
+.logoutButton {
+  color: #62829a;
+  cursor: pointer;
+}
+
+.logoutButton:hover:not(:disabled) {
+  color: #b94b5f;
+  background: rgba(255, 224, 229, 0.55);
+}
+
+.logoutButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =============================================
+   09. DASHBOARD PAGE HEADING
+   ============================================= */
+
+.dashboard {
+  display: grid;
+  gap: 25px;
+}
+
+.pageHeading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+  padding: 8px 0 4px;
+}
+
+.pageHeading h1 {
+  margin: 0;
+
+  color: var(--admin-text);
+
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 750;
+  line-height: 1.18;
+
+  letter-spacing: -0.055em;
+}
+
+.pageHeading p {
+  margin: 8px 0 0;
+
+  color: var(--admin-muted);
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  color: #567b98 !important;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.backLink:hover {
+  color: #173b5d !important;
+}
+
+/* =============================================
+   10. BUTTON DESIGN SYSTEM
+   ============================================= */
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 45px;
+  padding: 11px 18px;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 14px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.primaryButton {
+  color: #ffffff !important;
+
+  background: linear-gradient(
+    145deg,
+    #34668c,
+    #173b5d
+  );
+
+  box-shadow:
+    0 6px 18px rgba(30, 77, 114, 0.20),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.primaryButton::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-120%);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.7s ease;
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 24px rgba(30, 77, 114, 0.27);
+}
+
+.primaryButton:hover::before {
+  opacity: 1;
+  transform: translateX(120%);
+}
+
+.primaryButton:active,
+.secondaryButton:active {
+  transform: scale(0.98);
+}
+
+.secondaryButton {
+  width: 100%;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--admin-text);
+
+  box-shadow:
+    inset 0 1px 2px #ffffff;
+}
+
+.secondaryButton:hover {
+  background: rgba(255, 255, 255, 0.76);
+}
+
+/* =============================================
+   11. DASHBOARD STATISTICS
+   ============================================= */
+
+.statsGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.statCard {
+  min-height: 190px;
+
+  padding: 23px;
+}
+
+.statCard .glassContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.statHeading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.statIcon,
+.moduleIcon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+
+  color: #3b769e;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.90),
+    rgba(185, 220, 243, 0.66)
+  );
+
+  box-shadow:
+    0 4px 12px rgba(52, 116, 163, 0.10),
+    inset 0 1px 2px #ffffff;
+
+  transition:
+    transform 0.35s ease;
+}
+
+.statCard:hover .statIcon,
+.moduleCard:hover .moduleIcon {
+  transform:
+    translateY(-2px) scale(1.08);
+}
+
+.statIcon[data-color="green"] {
+  color: #237a5d;
+
+  background: linear-gradient(
+    145deg,
+    #f2fbf7,
+    #c6e9da
+  );
+}
+
+.statIcon[data-color="gray"] {
+  color: #687d8c;
+
+  background: linear-gradient(
+    145deg,
+    #f7fafc,
+    #d9e3ea
+  );
+}
+
+.statBody {
+  display: grid;
+
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.statLabel {
+  color: #4b6c86;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.statValue {
+  color: var(--admin-text);
+
+  font-size: clamp(32px, 4vw, 47px);
+  font-weight: 750;
+
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* =============================================
+   12. DASHBOARD OVERVIEW PANELS
+   ============================================= */
+
+.overviewGrid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  gap: 20px;
+}
+
+.panelHeading h2 {
+  margin: 0;
+
+  color: var(--admin-text);
+
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.panelHeading p {
+  margin: 7px 0 0;
+
+  color: var(--admin-muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Publication statistics */
+
+.publicationValue {
+  margin-top: 28px;
+
+  color: var(--admin-text);
+
+  font-size: 42px;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 12px;
+
+  margin-top: 15px;
+
+  overflow: hidden;
+  border-radius: 999px;
+
+  background: rgba(65, 119, 156, 0.12);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #438bb7,
+    #8dc9e9
+  );
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.publicationLegend {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+  margin-top: 18px;
+
+  font-size: 11px;
+  color: var(--admin-muted);
+}
+
+.publicationLegend span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.activeDot,
+.inactiveDot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+}
+
+.activeDot {
+  background: #438bb7;
+}
+
+.inactiveDot {
+  background: #a4b7c5;
+}
+
+/* Empty data state */
+
+.emptyState {
+  display: grid;
+  place-items: center;
+
+  align-content: center;
+
+  min-height: 185px;
+
+  gap: 12px;
+  margin-top: 18px;
+
+  border-radius: 18px;
+
+  background: rgba(217, 234, 246, 0.30);
+
+  color: var(--admin-muted);
+  text-align: center;
+}
+
+.emptyState p {
+  margin: 0;
+
+  font-size: 12px;
+}
+
+/* =============================================
+   13. OVERVIEW CONTENT MODULES
+   ============================================= */
+
+.overviewMenu {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.overviewMenuItem {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+  padding: 11px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.32);
+
+  color: #416783;
+  font-size: 11px;
+}
+
+.overviewMenuItem svg {
+  flex-shrink: 0;
+  color: #518bb1;
+}
+
+/* =============================================
+   14. CONTENT MANAGEMENT PAGE
+   ============================================= */
+
+.contentGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.moduleCard {
+  min-height: 245px;
+
+  padding: 25px;
+}
+
+.moduleCard .glassContent {
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.moduleIcon {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 19px;
+}
+
+.moduleCard h2 {
+  margin: 20px 0 9px;
+
+  color: var(--admin-text);
+
+  font-size: 18px;
+  font-weight: 700;
+
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+}
+
+.moduleCard p {
+  margin: 0 0 20px;
+
+  color: var(--admin-muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pendingLabel {
+  margin-top: auto;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  background: rgba(127, 156, 177, 0.12);
+  color: #526d81;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =============================================
+   15. AUTHENTICATION & LOADING
+   ============================================= */
+
+.authScreen {
+  display: grid;
+
+  align-content: center;
+  justify-items: center;
+
+  min-height: 100svh;
+
+  gap: 16px;
+  padding: 24px;
+
+  color: #315b7a;
+
+  text-align: center;
+}
+
+.authScreen p {
+  font-size: 13px;
+}
+
+.authMessage {
+  display: grid;
+  gap: 16px;
+}
+
+.errorBanner {
+  margin: 0 0 20px;
+  padding: 14px;
+
+  border: 1px solid rgba(190, 80, 98, 0.20);
+  border-radius: 13px;
+
+  background: rgba(255, 229, 233, 0.84);
+
+  color: #a24054;
+}
+
+.spinner {
+  animation:
+    spin 0.8s linear infinite;
+}
+
+/* =============================================
+   16. ANIMATION KEYFRAMES
+   ============================================= */
+
+/* Continuous glass light reflection */
+
+@keyframes glassSweep {
+  0% {
+    transform:
+      translateX(-20%) rotate(24deg);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  60% {
+    transform:
+      translateX(270%) rotate(24deg);
+
+    opacity: 0.45;
+  }
+
+  75%,
+  100% {
+    transform:
+      translateX(320%) rotate(24deg);
+
+    opacity: 0;
+  }
+}
+
+/* Animated glass edges */
+
+@keyframes edgeBreathing {
+  0%,
+  100% {
+    opacity: 0.62;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Floating dock glow */
+
+@keyframes dockGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 18px 42px rgba(45, 100, 145, 0.12),
+      inset 0 1px 2px #ffffff;
+  }
+
+  50% {
+    box-shadow:
+      0 18px 42px rgba(45, 100, 145, 0.18),
+      inset 0 1px 2px #ffffff,
+      0 0 20px rgba(182, 224, 249, 0.25);
+  }
+}
+
+/* Loader rotation */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =============================================
+   17. TABLET RESPONSIVE
+   ============================================= */
+
+@media (max-width: 1200px) {
+  .header {
+    grid-template-columns:
+      minmax(120px, 1fr)
+      auto
+      auto;
+
+    gap: 14px;
+  }
+
+  .profileInformation {
+    display: none;
+  }
+
+  .headerTab,
+  .headerTabDisabled {
+    padding: 11px 13px;
+  }
+
+  .workspaceBody {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    padding: 18px 20px 32px;
+  }
+
+  .header {
+    grid-template-columns:
+      1fr auto;
+  }
+
+  .headerNavigation {
+    display: none;
+  }
+
+  .statsGrid,
+  .contentGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   18. MOBILE RESPONSIVE
+   ============================================= */
+
+@media (max-width: 640px) {
+  .workspace {
+    padding: 16px 16px 110px;
+  }
+
+  .workspaceBody {
+    display: block;
+
+    padding-top: 24px;
+  }
+
+  .headerLogo {
+    width: 128px;
+    height: 36px;
+  }
+
+  .headerBrand > span {
+    font-size: 9px;
+  }
+
+  /* Mobile floating dock */
+
+  .sidebar {
+    position: fixed;
+
+    top: auto;
+
+    bottom:
+      max(16px, env(safe-area-inset-bottom));
+
+    left: 0;
+    right: 0;
+
+    z-index: 50;
+
+    flex-direction: row;
+    justify-content: center;
+
+    width: max-content;
+    max-width: calc(100% - 24px);
+
+    margin-inline: auto;
+
+    gap: 10px;
+    padding: 8px 12px;
+
+    border-radius: 24px;
+  }
+
+  .sidebarNavigation {
+    flex-direction: row;
+
+    gap: 7px;
+  }
+
+  .sidebarDivider {
+    width: 1px;
+    height: 32px;
+  }
+
+  .dockButton,
+  .dockDisabled,
+  .logoutButton {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 15px;
+  }
+
+  .dashboard {
+    gap: 18px;
+  }
+
+  .pageHeading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pageHeading h1 {
+    font-size: 30px;
+  }
+
+  .statsGrid {
+    gap: 12px;
+  }
+
+  .statCard {
+    min-height: 155px;
+
+    padding: 15px;
+    border-radius: 20px;
+  }
+
+  .statIcon {
+    width: 39px;
+    height: 39px;
+
+    border-radius: 13px;
+  }
+
+  .statLabel {
+    font-size: 11px;
+  }
+
+  .statValue {
+    font-size: 34px;
+  }
+
+  .overviewGrid,
+  .contentGrid {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .overviewGrid > .glassCard,
+  .moduleCard {
+    padding: 20px;
+
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =============================================
+   19. ACCESSIBILITY
+   CSS MODULES SAFE
+   ============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .adminRoot,
+  .adminRoot *,
+  .adminRoot *::before,
+  .adminRoot *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .glassSweep {
+    animation: none !important;
+
+    opacity: 0;
+  }
+
+  .glassCard::before {
+    animation: none !important;
+
+    opacity: 1;
+  }
+}
