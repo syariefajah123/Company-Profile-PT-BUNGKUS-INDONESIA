@@ -1,0 +1,477 @@
+/* =====================================================
+   ORDER TRACKING RESULT — INSIDE HOMEPAGE CONTACT SECTION
+===================================================== */
+.trackingResultSection {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: 90px;
+}
+
+.trackingResultShell {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.trackingResultHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.trackingResultEyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #2787a4;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.19em;
+  line-height: 1.6;
+}
+
+.trackingResultTitle {
+  margin: 0;
+  color: #142d55;
+  font-family: var(--font-geist-sans, Arial), Helvetica, sans-serif;
+  font-size: clamp(35px, 3.5vw, 49px);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.075em;
+}
+
+.trackingResultDescription {
+  max-width: 450px;
+  margin: 12px 0 0;
+  color: #637d96;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.trackingResultLastUpdated {
+  display: block;
+  margin-top: 9px;
+  color: #8196a9;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.trackingResultHeaderActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trackingResultStatus {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid rgba(39, 135, 164, 0.20);
+  border-radius: 999px;
+  color: #236d91;
+  background: rgba(39, 135, 164, 0.09);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.trackingResultSearchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid rgba(39, 135, 164, 0.18);
+  border-radius: 999px;
+  color: #2787a4;
+  background: rgba(255, 255, 255, 0.48);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trackingResultSearchButton:hover {
+  transform: translateY(-2px);
+  border-color: rgba(39, 135, 164, 0.42);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 7px 18px rgba(39, 87, 125, 0.08);
+}
+
+.trackingResultSearchButton:focus-visible {
+  outline: 3px solid rgba(39, 135, 164, 0.35);
+  outline-offset: 3px;
+}
+
+/* ORDER INFORMATION */
+
+.trackingResultMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 15px;
+}
+
+.trackingResultMetaCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 11px 3px;
+  border: 0;
+  border-bottom: 1px solid rgba(125, 168, 190, 0.20);
+  border-radius: 0;
+  background: transparent;
+}
+
+.trackingResultMetaCard > span {
+  color: #8196a9;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.trackingResultMetaCard > strong {
+  overflow-wrap: anywhere;
+  color: #17345d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+/* TIMELINE */
+
+.trackingTimelineSection {
+  margin-top: 28px;
+  padding-top: 23px;
+  border-top: 1px solid rgba(125, 168, 190, 0.19);
+}
+
+.trackingTimelineHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.trackingTimelineHeader h3 {
+  margin: 0;
+  color: #17345d;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+.trackingTimelineHeader p {
+  margin: 6px 0 0;
+  color: #8196a9;
+  font-size: 9px;
+  line-height: 1.75;
+}
+
+.trackingTimelineHeader > span {
+  color: #2787a4;
+  font-size: 9px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.trackingTimeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.trackingTimelineItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr);
+  column-gap: 11px;
+  min-height: 78px;
+  padding-bottom: 18px;
+}
+
+.trackingTimelineItem:last-child {
+  min-height: auto;
+  padding-bottom: 0;
+}
+
+.trackingTimelineRail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.trackingTimelineMarker {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(133, 160, 180, 0.32);
+  border-radius: 50%;
+  color: #ffffff;
+  background: #ffffff;
+}
+
+.trackingTimelineItem[data-state="completed"] .trackingTimelineMarker {
+  border-color: #2787a4;
+  color: #ffffff;
+  background: #2787a4;
+  box-shadow: 0 4px 13px rgba(39, 135, 164, 0.17);
+}
+
+.trackingTimelineItem[data-state="current"] .trackingTimelineMarker {
+  border-color: rgba(39, 135, 164, 0.48);
+  background: rgba(39, 135, 164, 0.10);
+  box-shadow: 0 0 0 5px rgba(39, 135, 164, 0.055);
+}
+
+.trackingTimelineCurrentDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2787a4;
+  box-shadow: 0 0 0 4px rgba(39, 135, 164, 0.12);
+  animation: trackingCurrentPulse 2s ease-in-out infinite;
+}
+
+.trackingTimelineConnector {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  bottom: -18px;
+  left: 50%;
+  width: 2px;
+  background: #dce8ef;
+  transform: translateX(-50%);
+}
+
+.trackingTimelineConnector[data-state="completed"] {
+  background: linear-gradient(to bottom, #2787a4, #68c4d8);
+  transform-origin: top;
+  animation: trackingConnectorFill 0.75s ease both;
+}
+
+.trackingTimelineItem:last-child .trackingTimelineConnector {
+  display: none;
+}
+
+.trackingTimelineContent {
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.trackingTimelineHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.trackingTimelineHeading h4 {
+  margin: 0;
+  color: #17345d;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.trackingTimelineItem[data-state="pending"] .trackingTimelineHeading h4 {
+  color: #8296a8;
+}
+
+.trackingStageBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: #8196a9;
+  background: rgba(127, 150, 169, 0.09);
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.trackingStageBadge[data-state="completed"] {
+  color: #25836f;
+  background: rgba(54, 164, 130, 0.10);
+}
+
+.trackingStageBadge[data-state="current"] {
+  color: #237b9a;
+  background: rgba(39, 135, 164, 0.12);
+}
+
+.trackingTimelineContent > p {
+  margin: 6px 0 0;
+  color: #8296a8;
+  font-size: 9px;
+  line-height: 1.75;
+}
+
+.trackingTimelineDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #2787a4;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.trackingTimelineNote {
+  margin-top: 8px !important;
+  padding: 8px 10px;
+  border-left: 2px solid #2787a4;
+  border-radius: 0 7px 7px 0;
+  color: #54738e !important;
+  background: rgba(39, 135, 164, 0.055);
+  font-size: 9px !important;
+}
+
+@keyframes trackingCurrentPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(39, 135, 164, 0.10); }
+  50% { box-shadow: 0 0 0 8px rgba(39, 135, 164, 0.035); }
+}
+
+@keyframes trackingConnectorFill {
+  from { transform: translateX(-50%) scaleY(0); }
+  to { transform: translateX(-50%) scaleY(1); }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .trackingResultTitle {
+    font-size: clamp(33px, 4vw, 43px);
+  }
+
+  .trackingResultMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trackingTimelineHeading {
+    align-items: flex-start;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  
+
+  .trackingResultSection {
+    width: 100%;
+    margin: 0;
+  }
+
+  .trackingResultHeader {
+    gap: 13px;
+    margin-bottom: 21px;
+  }
+
+  .trackingResultTitle {
+    font-size: clamp(35px, 10vw, 45px);
+  }
+
+  .trackingResultDescription {
+    font-size: 11px;
+  }
+
+  .trackingResultMetaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px;
+  }
+
+  .trackingTimelineSection {
+    margin-top: 25px;
+    padding-top: 21px;
+  }
+
+  .trackingTimelineHeader {
+    align-items: flex-start;
+  }
+
+  .trackingTimelineHeader h3 {
+    font-size: 17px;
+  }
+
+  .trackingTimelineItem {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+    min-height: 78px;
+    padding-bottom: 18px;
+  }
+
+  .trackingTimelineMarker {
+    width: 26px;
+    height: 26px;
+  }
+
+  .trackingTimelineConnector {
+    top: 29px;
+  }
+
+  .trackingTimelineHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .trackingResultMetaGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trackingResultHeaderActions {
+    align-items: flex-start;
+  }
+
+  .trackingTimelineHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackingResultSearchButton {
+    transition: none;
+  }
+
+  .trackingTimelineCurrentDot {
+    animation: none;
+  }
+
+  .trackingTimelineConnector[data-state="completed"] {
+    animation: none;
+    transform: translateX(-50%) scaleY(1);
+  }
+}

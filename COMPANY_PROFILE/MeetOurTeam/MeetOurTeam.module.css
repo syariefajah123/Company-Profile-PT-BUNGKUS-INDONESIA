@@ -1,0 +1,687 @@
+
+/* ============================================
+   BUNGKUS INDONESIA
+   MEET OUR TEAM
+   PREMIUM CORPORATE DESIGN
+============================================ */
+
+.teamSection {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(88px, 9vw, 132px) 0
+    clamp(96px, 10vw, 142px);
+  overflow: hidden;
+  color: #142d55;
+  background: transparent;
+}
+
+/* ============================================
+   01. SECTION HEADER
+============================================ */
+
+.teamHeader {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto clamp(42px, 5vw, 66px);
+  text-align: center;
+}
+
+.teamEyebrow {
+  margin: 0 0 18px;
+  color: #2787a4;
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.28em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.teamHeading {
+  margin: 0;
+  color: #142d55;
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+  font-size: clamp(42px, 6.3vw, 82px);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.teamHeading em {
+  color: #2787a4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.065em;
+}
+
+.teamDescription {
+  max-width: 580px;
+  margin: 22px auto 0;
+  color: #657b91;
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.9;
+}
+
+/* ============================================
+   02. LOADING / ERROR / EMPTY STATE
+============================================ */
+
+.teamLoading,
+.teamError {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100% - 40px, 900px);
+  min-height: 110px;
+
+  margin: 0 auto;
+  padding: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+
+  background: rgba(231, 243, 250, 0.55);
+
+  box-shadow:
+    0 12px 35px rgba(20, 45, 85, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  color: #657b91;
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: 14px;
+  text-align: center;
+}
+
+.teamError {
+  color: #b94b5f;
+}
+
+/* ============================================
+   03. MARQUEE VIEWPORT
+============================================ */
+
+.teamMarqueeViewport {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+/* ============================================
+   04. MARQUEE TRACK
+============================================ */
+
+.teamMarqueeTrack {
+  display: flex;
+
+  width: max-content;
+
+  align-items: center;
+
+  will-change: transform;
+
+  animation: teamMarquee 18s linear infinite;
+}
+
+.teamMarqueeViewport:hover .teamMarqueeTrack {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   05. MARQUEE GROUP
+============================================ */
+
+.teamMarqueeGroup {
+  display: flex;
+
+  flex: 0 0 auto;
+
+  align-items: center;
+
+  gap: clamp(18px, 2vw, 26px);
+
+  padding-right: clamp(18px, 2vw, 26px);
+}
+
+/* ============================================
+   06. TEAM CARD
+============================================ */
+
+.teamCard {
+  position: relative;
+
+  display: block;
+
+  flex: 0 0 auto;
+
+  width: clamp(260px, 21vw, 310px);
+  height: clamp(360px, 30vw, 430px);
+
+  overflow: hidden;
+
+  border: 1px solid rgba(54, 163, 189, 0.22);
+
+  border-radius: 24px;
+
+  background: #dcebf3;
+
+  box-shadow:
+    0 18px 42px rgba(20, 45, 85, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  isolation: isolate;
+
+  transition:
+    transform 0.30s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.30s ease,
+    border-color 0.30s ease;
+}
+
+.teamCard:hover {
+  z-index: 2;
+
+  transform: translateY(-9px);
+
+  border-color: rgba(39, 135, 164, 0.5);
+
+  box-shadow:
+    0 26px 54px rgba(20, 45, 85, 0.19);
+}
+
+/* ============================================
+   07. TEAM PORTRAIT
+============================================ */
+
+.teamPortrait {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #dcebf3,
+    #9bbfd0 58%,
+    #477f9b
+  );
+}
+
+/* Actual image from Supabase Storage */
+
+.teamPortraitImage {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+
+  object-fit: cover;
+
+  object-position: center 28%;
+
+  filter: grayscale(100%);
+
+  transform: scale(1.001);
+
+  transition:
+    filter 0.7s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Image hover effect */
+
+.teamCard:hover .teamPortraitImage {
+  filter: grayscale(0%);
+
+  transform: scale(1.065);
+}
+
+/* ============================================
+   08. IMAGE PLACEHOLDER
+============================================ */
+
+.teamPortraitPlaceholder {
+  position: absolute;
+
+  inset: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 78% 20%,
+      rgba(255, 255, 255, 0.58),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #dcebf3 0%,
+      #8bb7ca 54%,
+      #285d7b 100%
+    );
+}
+
+.teamCard:nth-child(4n + 2)
+.teamPortraitPlaceholder {
+  background:
+    radial-gradient(
+      circle at 22% 22%,
+      rgba(255, 255, 255, 0.55),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #e3edf1 0%,
+      #9ab7c7 48%,
+      #3c708a 100%
+    );
+}
+
+.teamCard:nth-child(4n + 3)
+.teamPortraitPlaceholder {
+  background:
+    radial-gradient(
+      circle at 78% 18%,
+      rgba(255, 255, 255, 0.55),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #d9e8ed 0%,
+      #8eacbb 48%,
+      #365c78 100%
+    );
+}
+
+.teamCard:nth-child(4n + 4)
+.teamPortraitPlaceholder {
+  background:
+    radial-gradient(
+      circle at 24% 20%,
+      rgba(255, 255, 255, 0.55),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #e4edf0 0%,
+      #a6c3ce 48%,
+      #477d91 100%
+    );
+}
+
+/* ============================================
+   09. PLACEHOLDER NUMBER
+============================================ */
+
+.teamPortraitWatermark {
+  position: absolute;
+
+  top: 14px;
+  left: 20px;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: clamp(88px, 10vw, 132px);
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  letter-spacing: -0.1em;
+}
+
+/* ============================================
+   10. PLACEHOLDER SILHOUETTE
+============================================ */
+
+.teamPortraitSilhouette {
+  position: absolute;
+
+  bottom: -12%;
+  left: 18%;
+
+  width: 64%;
+  height: 61%;
+
+  border-radius: 48% 48% 8% 8%;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82),
+    rgba(20, 55, 83, 0.82)
+  );
+
+  filter: drop-shadow(
+    0 16px 22px rgba(20, 45, 85, 0.16)
+  );
+}
+
+.teamPortraitSilhouette::before {
+  position: absolute;
+
+  top: -34%;
+  left: 29%;
+
+  width: 42%;
+
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(44, 91, 119, 0.86)
+  );
+
+  content: "";
+}
+
+/* ============================================
+   11. PORTRAIT SHADE
+============================================ */
+
+.teamPortraitShade {
+  position: absolute;
+
+  z-index: 1;
+
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 28, 48, 0.02) 28%,
+    rgba(8, 28, 48, 0.14) 52%,
+    rgba(8, 28, 48, 0.92) 100%
+  );
+
+  pointer-events: none;
+}
+
+/* ============================================
+   12. TEAM CARD CONTENT
+============================================ */
+
+.teamCardCopy {
+  position: absolute;
+
+  z-index: 2;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  padding: 26px 24px 25px;
+
+  color: #ffffff;
+}
+
+/* ============================================
+   13. TEAM MEMBER NAME
+============================================ */
+
+.teamCardCopy h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: clamp(18px, 1.5vw, 22px);
+
+  font-weight: 750;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.035em;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   14. TEAM MEMBER POSITION
+============================================ */
+
+.teamCardCopy p {
+  margin: 8px 0 0;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   15. OPTIONAL CARD BRAND
+============================================ */
+
+.teamPortraitBrand {
+  position: absolute;
+
+  top: 26px;
+  right: 20px;
+
+  color: rgba(20, 45, 85, 0.66);
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+}
+
+/* ============================================
+   16. OPTIONAL CARD META
+============================================ */
+
+.teamCardMeta {
+  display: inline-block;
+
+  margin-bottom: 10px;
+
+  color: #9bd8e7;
+
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.2em;
+
+  line-height: 1.4;
+}
+
+/* ============================================
+   17. MARQUEE ANIMATION
+============================================ */
+
+@keyframes teamMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ============================================
+   18. TABLET RESPONSIVE
+============================================ */
+
+@media (max-width: 900px) {
+  .teamCard {
+    width: 278px;
+    height: 390px;
+  }
+}
+
+/* ============================================
+   19. MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 767px) {
+  .teamSection {
+    padding-top: 76px;
+  }
+
+  .teamHeader {
+    width: calc(100% - 40px);
+
+    margin-bottom: 34px;
+  }
+
+  .teamHeading {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+
+  .teamDescription {
+    max-width: 440px;
+
+    margin-top: 17px;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+  }
+
+  .teamMarqueeTrack {
+    animation-duration: 35s;
+  }
+
+  .teamMarqueeGroup {
+    gap: 14px;
+
+    padding-right: 14px;
+  }
+
+  .teamCard {
+    width: 246px;
+    height: 348px;
+
+    border-radius: 20px;
+  }
+
+  .teamCardCopy {
+    padding: 22px 20px;
+  }
+
+  .teamCardCopy h3 {
+    font-size: 19px;
+  }
+
+  .teamCardCopy p {
+    font-size: 12px;
+  }
+
+  .teamLoading,
+  .teamError {
+    font-size: 12px;
+
+    min-height: 90px;
+  }
+}
+
+/* ============================================
+   20. REDUCED MOTION ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .teamMarqueeViewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-mask-image: none;
+    mask-image: none;
+
+    scrollbar-width: none;
+  }
+
+  .teamMarqueeViewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .teamMarqueeTrack {
+    animation: none !important;
+
+    transform: none !important;
+  }
+
+  .teamMarqueeGroup[aria-hidden="true"] {
+    display: none;
+  }
+
+  .teamCard,
+  .teamPortraitImage {
+    transition: none;
+  }
+
+  .teamCard:hover {
+    transform: none;
+  }
+}

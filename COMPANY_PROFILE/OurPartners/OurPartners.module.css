@@ -1,0 +1,323 @@
+
+/* ============================================
+   BUNGKUS INDONESIA
+   OUR PARTNERS
+============================================ */
+
+.partnersSection {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding:
+    clamp(88px, 9vw, 132px)
+    0
+    clamp(100px, 11vw, 154px);
+  overflow: hidden;
+  color: #142d55;
+  background: transparent;
+}
+
+/* ============================================
+   HEADER
+============================================ */
+
+.partnersHeader {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto clamp(42px, 5vw, 66px);
+  text-align: center;
+}
+
+.partnersHeading {
+  margin: 0;
+  color: #142d55;
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+  font-size: clamp(42px, 6.3vw, 82px);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.075em;
+}
+
+.partnersHeading em {
+  color: #2787a4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.065em;
+}
+
+.partnersDescription {
+  max-width: 580px;
+  margin: 22px auto 0;
+  color: #657b91;
+  font-family:
+    var(--font-geist-sans, Arial),
+    Helvetica,
+    sans-serif;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.9;
+}
+
+/* ============================================
+   MARQUEE STACK
+============================================ */
+
+.partnersMarqueeStack {
+  display: grid;
+  gap: clamp(12px, 1.8vw, 22px);
+  width: 100%;
+}
+
+/* ============================================
+   VIEWPORT
+============================================ */
+
+.partnersMarqueeViewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 0 18px;
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+/* ============================================
+   MARQUEE TRACK
+============================================ */
+
+.partnersMarqueeTrack {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+
+  width: max-content;
+  min-height: clamp(132px, 13vw, 178px);
+
+  flex: 0 0 auto;
+
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ============================================
+   INFINITE ANIMATION
+============================================ */
+
+/* BARIS ATAS - KE KIRI */
+
+.partnersTrackLeft {
+  animation: partnersInfiniteLeft 18s linear infinite;
+}
+
+/* BARIS BAWAH - KE KANAN */
+
+.partnersTrackRight {
+  animation: partnersInfiniteRight 18s linear infinite;
+}
+
+/* PAUSE SAAT HOVER */
+
+.partnersMarqueeViewport:hover .partnersMarqueeTrack {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   LOGO GROUP
+============================================ */
+
+.partnersMarqueeGroup {
+  display: flex;
+
+  flex: 0 0 auto;
+  flex-shrink: 0;
+
+  width: max-content;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(34px, 4vw, 64px);
+
+  padding: 0 clamp(18px, 2vw, 30px);
+
+  box-sizing: border-box;
+}
+
+/* ============================================
+   LOGO ITEM
+============================================ */
+
+.partnerLogoItem {
+  position: relative;
+  display: block;
+
+  flex: 0 0 auto;
+
+  width: clamp(160px, 16vw, 230px);
+  height: clamp(112px, 12vw, 164px);
+
+  overflow: visible;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ============================================
+   LOGO IMAGE
+============================================ */
+
+.partnerLogoImage {
+  display: block;
+
+  object-fit: contain;
+  object-position: center;
+
+  padding: 5px;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.partnerLogoItem:hover .partnerLogoImage {
+  transform: scale(1.045);
+}
+
+/* ============================================
+   SEAMLESS INFINITE KEYFRAMES
+
+   6 kelompok identik.
+   Pergerakan tepat sepanjang 1 kelompok.
+============================================ */
+
+/* BARIS ATAS - KE KIRI */
+
+@keyframes partnersInfiniteLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-16.666667%, 0, 0);
+  }
+}
+
+/* BARIS BAWAH - KE KANAN */
+
+@keyframes partnersInfiniteRight {
+  from {
+    transform: translate3d(-16.666667%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ============================================
+   TABLET
+============================================ */
+
+@media (max-width: 900px) {
+  .partnerLogoItem {
+    width: 184px;
+    height: 142px;
+  }
+
+  .partnersMarqueeTrack {
+    min-height: 154px;
+  }
+}
+
+/* ============================================
+   MOBILE
+============================================ */
+
+@media (max-width: 767px) {
+  .partnersSection {
+    padding-top: 76px;
+  }
+
+  .partnersHeader {
+    width: calc(100% - 40px);
+    margin-bottom: 34px;
+  }
+
+  .partnersHeading {
+    font-size: clamp(40px, 10vw, 58px);
+  }
+
+  .partnersDescription {
+    max-width: 440px;
+    margin-top: 17px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .partnersMarqueeStack {
+    gap: 8px;
+  }
+
+  .partnersMarqueeViewport {
+    padding: 8px 0 12px;
+  }
+
+  .partnersMarqueeGroup {
+    gap: 28px;
+    padding: 0 14px;
+  }
+
+  .partnersMarqueeTrack {
+    min-height: 126px;
+  }
+
+  .partnerLogoItem {
+    width: 144px;
+    height: 112px;
+  }
+
+  .partnersTrackLeft,
+  .partnersTrackRight {
+    animation-duration: 18s;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .partnersMarqueeTrack {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .partnersMarqueeGroup[aria-hidden="true"] {
+    display: none;
+  }
+
+  .partnerLogoImage {
+    transition: none;
+  }
+}

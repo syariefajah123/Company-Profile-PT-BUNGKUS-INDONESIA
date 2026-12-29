@@ -1,0 +1,893 @@
+/* ============================================
+   BUNGKUS INDONESIA
+   LIQUID GLASS IMAGE CROPPER
+============================================ */
+
+/* 01. DIALOG */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(1080px, calc(100vw - 36px));
+  max-width: 1080px;
+  max-height: calc(100dvh - 36px);
+
+  box-sizing: border-box;
+  margin: auto;
+  padding: 26px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  color: #173b5d;
+
+  font-family:
+    var(--admin-font, Arial),
+    sans-serif;
+
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+
+  background: linear-gradient(
+    145deg,
+    #f2faff,
+    #e0eff9 55%,
+    #c9e3f3
+  );
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+
+  box-shadow:
+    0 35px 100px rgba(20, 53, 84, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.dialog[open] {
+  animation:
+    dialogEnter 0.38s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.dialog::backdrop {
+  background: rgba(16, 39, 62, 0.28);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  animation: backdropEnter 0.3s ease both;
+}
+
+/* 02. HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.headerContent h2 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+
+  color: #173b5d;
+}
+
+.headerContent p {
+  margin: 5px 0 0;
+
+  font-size: 12px;
+
+  color: #58758a;
+}
+
+.headerIcon {
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  width: 49px;
+  height: 49px;
+
+  color: #387d9f;
+
+  border: 1px solid #ffffff;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(187, 220, 240, 0.6)
+  );
+
+  box-shadow:
+    0 7px 20px rgba(46, 112, 153, 0.09),
+    inset 0 1px 0 #ffffff;
+}
+
+.closeButton {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: #55758d;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.6);
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.3s ease;
+}
+
+.closeButton:hover {
+  background: #ffffff;
+
+  transform: rotate(8deg);
+}
+
+/* 03. EDITOR LAYOUT */
+
+.editorGrid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.6fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 22px;
+}
+
+.editorSection,
+.previewSection {
+  min-width: 0;
+}
+
+.editorSection h3,
+.previewSection h3 {
+  margin: 0 0 13px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  color: #234b6b;
+}
+
+/* 04. CROP AREA */
+
+.cropStage {
+  position: relative;
+
+  width: 100%;
+  height: 330px;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  background-color: #e0e6ec;
+
+  background-image:
+    linear-gradient(
+      45deg,
+      #cdd8e2 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      -45deg,
+      #cdd8e2 25%,
+      transparent 25%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 75%,
+      #cdd8e2 75%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 75%,
+      #cdd8e2 75%
+    );
+
+  background-size: 20px 20px;
+
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+
+  touch-action: none;
+
+  box-shadow:
+    inset 0 0 20px rgba(25, 51, 76, 0.08);
+}
+
+.cropStage :global(.reactEasyCrop_CropArea) {
+  color: rgba(15, 35, 54, 0.48);
+
+  border: 2px solid #ffffff;
+}
+
+.emptyState {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  background: #e5f0f8;
+
+  color: #54788f;
+
+  font-size: 12px;
+}
+
+/* 05. EDITOR CONTROLS */
+
+.controls {
+  margin-top: 18px;
+  padding: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.37);
+}
+
+.controlLabel {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #315a78;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.aspectButtons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+.aspectButtons button {
+  min-width: 48px;
+
+  padding: 9px 11px;
+
+  color: #4a6f89;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.6);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.aspectButtons button:hover {
+  transform: translateY(-2px);
+
+  background: #ffffff;
+}
+
+.aspectButtons button[data-active="true"] {
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #407f9e,
+    #174766
+  );
+
+  border-color: transparent;
+
+  box-shadow:
+    0 5px 15px rgba(22, 69, 102, 0.17);
+}
+
+/* 06. SLIDERS */
+
+.sliderGroup {
+  margin-top: 20px;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #4d7898;
+}
+
+.sliderRow input,
+.sliderLabel input {
+  flex: 1;
+
+  min-width: 0;
+  width: 100%;
+
+  cursor: pointer;
+
+  accent-color: #377e9f;
+}
+
+.sliderLabel {
+  display: grid;
+
+  gap: 10px;
+
+  margin-top: 17px;
+
+  color: #4a6f89;
+
+  font-size: 12px;
+}
+
+.zoomValue {
+  min-width: 34px;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  text-align: right;
+
+  color: #335d7d;
+}
+
+/* 07. ROTATION TOOLS */
+
+.toolRow {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+.toolButton,
+.triggerButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 10px 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+
+  color: #315b7a;
+
+  background: rgba(255, 255, 255, 0.45);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.toolButton:hover,
+.triggerButton:hover {
+  background: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 15px rgba(30, 72, 105, 0.08);
+}
+
+.triggerButton {
+  width: 100%;
+
+  margin-bottom: 14px;
+  min-height: 43px;
+
+  box-sizing: border-box;
+}
+
+/* 08. PREVIEW SECTION */
+
+.previewSection {
+  padding: 16px;
+
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.previewDescription {
+  margin: -5px 0 17px;
+
+  color: #69859a;
+
+  line-height: 1.6;
+
+  font-size: 11px;
+}
+
+.previewBlock {
+  margin-bottom: 17px;
+}
+
+.previewLabel {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  color: #52758d;
+}
+
+/* ============================================
+   09. FULL BLEED SHOWCASE PREVIEW
+============================================ */
+
+.showcaseCard {
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  border: 1px solid #ffffff;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 25px rgba(34, 79, 118, 0.09);
+}
+
+.showcaseMedia {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  box-sizing: border-box;
+
+  padding: 0;
+  margin: 0;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 0;
+
+  background: #e8f2f8;
+}
+
+.previewCanvas {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  border: 0;
+  border-radius: 0;
+
+  filter: none;
+}
+
+.showcaseContent {
+  display: grid;
+
+  gap: 4px;
+
+  padding: 12px 15px;
+}
+
+.showcaseContent strong {
+  overflow-wrap: anywhere;
+
+  color: #173b5d;
+
+  font-size: 13px;
+}
+
+.showcaseContent span {
+  color: #6e899b;
+
+  font-size: 10px;
+}
+
+/* 10. HERO SECTION PREVIEW */
+
+.heroPreview {
+  display: grid;
+
+  place-items: center;
+
+  box-sizing: border-box;
+
+  height: 150px;
+
+  padding: 14px;
+
+  overflow: hidden;
+
+  border: 1px solid #ffffff;
+  border-radius: 14px;
+
+  background:
+    radial-gradient(
+      ellipse at 25% 25%,
+      #bcd8eb,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      #bedff0,
+      transparent 55%
+    ),
+    #eaf4fb;
+}
+
+.heroCanvas {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+  min-width: 0;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 7px 12px rgba(19, 53, 85, 0.17)
+  );
+}
+
+/* 11. IMAGE INFORMATION */
+
+.imageInformation {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+
+  padding: 10px 11px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.44);
+
+  font-size: 11px;
+
+  color: #6c8597;
+}
+
+.imageInformation strong {
+  color: #315b7a;
+
+  font-weight: 650;
+}
+
+/* 12. FOOTER ACTIONS */
+
+.footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+
+  margin-top: 23px;
+  padding-top: 18px;
+
+  border-top: 1px solid rgba(99, 151, 185, 0.18);
+}
+
+.footerNote {
+  margin: 0;
+
+  color: #648096;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.cancelButton,
+.applyButton {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 44px;
+
+  padding: 12px 19px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+
+  border-radius: 13px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.cancelButton {
+  color: #456780;
+
+  border: 1px solid #ffffff;
+
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.applyButton {
+  color: #ffffff;
+
+  border: 1px solid transparent;
+
+  background: linear-gradient(
+    145deg,
+    #346e96,
+    #163e60
+  );
+
+  box-shadow:
+    0 8px 22px rgba(25, 67, 101, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.cancelButton:hover,
+.applyButton:hover {
+  transform: translateY(-2px);
+}
+
+.applyButton:hover {
+  box-shadow:
+    0 12px 27px rgba(25, 67, 101, 0.24);
+}
+
+.dialog button:disabled,
+.triggerButton:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.dialog button:focus-visible,
+.dialog input:focus-visible,
+.triggerButton:focus-visible {
+  outline: 2px solid #347eaa;
+
+  outline-offset: 3px;
+}
+
+/* 13. ERROR STATE */
+
+.error {
+  padding: 12px 15px;
+
+  margin-bottom: 16px;
+
+  color: #98413e;
+
+  font-size: 12px;
+
+  border: 1px solid #edc6c4;
+  border-radius: 12px;
+
+  background: #fff0ef;
+}
+
+/* 14. ANIMATIONS */
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dialogEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 15. RESPONSIVE */
+
+@media (max-width: 767px) {
+  .dialog {
+    width: calc(100vw - 20px);
+
+    max-height: calc(100dvh - 20px);
+
+    padding: 16px;
+
+    border-radius: 23px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+  }
+
+  .headerContent {
+    gap: 10px;
+  }
+
+  .headerContent h2 {
+    font-size: 17px;
+  }
+
+  .headerContent p {
+    font-size: 10px;
+  }
+
+  .headerIcon {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 12px;
+  }
+
+  .editorGrid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .cropStage {
+    height: 290px;
+  }
+
+  .previewSection {
+    padding: 13px;
+  }
+
+  .showcaseMedia {
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: 4 / 3;
+
+    padding: 0;
+  }
+
+  .footerActions {
+    width: 100%;
+  }
+
+  .cancelButton,
+  .applyButton {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .dialog::backdrop {
+    animation: none;
+  }
+
+  .dialog button,
+  .triggerButton {
+    transition: none;
+  }
+}
