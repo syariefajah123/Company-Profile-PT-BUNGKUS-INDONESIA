@@ -56,12 +56,12 @@ const modules = [
     available: true,
   },
   {
-    title: "Edit Perusahaan",
+    title: "Kelola Kapabilitas",
     description:
-      "Perbarui profil perusahaan, informasi brand, dan statistik.",
+      "Kelola informasi kapabilitas perusahaan, termasuk judul, deskripsi, gambar, dan urutan tampilan.",
     icon: Building2,
     href: "/admin/dashboard/content/company",
-    available: false,
+    available: true,
   },
   {
     title: "Edit Kontak",

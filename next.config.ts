@@ -9,19 +9,24 @@ const nextConfig: NextConfig = {
   // SUPABASE STORAGE IMAGE CONFIGURATION
   // ===========================================
 
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
 
-        hostname:
-          "ygyhdtompncnklizvoih.supabase.co",
+images: {
+  remotePatterns: [
+    {
+      protocol: "https",
+      hostname: "ygyhdtompncnklizvoih.supabase.co",
+      pathname:
+        "/storage/v1/object/public/cms-product-images/**",
+    },
+    {
+      protocol: "https",
+      hostname: "ygyhdtompncnklizvoih.supabase.co",
+      pathname:
+        "/storage/v1/object/public/cms-company-assets/**",
+    },
+  ],
+},
 
-        pathname:
-          "/storage/v1/object/public/cms-product-images/**",
-      },
-    ],
-  },
 
   // ===========================================
   // ADMIN PANEL REDIRECTS

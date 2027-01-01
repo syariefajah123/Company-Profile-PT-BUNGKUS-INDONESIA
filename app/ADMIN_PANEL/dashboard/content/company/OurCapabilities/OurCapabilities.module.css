@@ -1,0 +1,1518 @@
+/* ==========================================
+   PAGE LAYOUT
+========================================== */
+
+.headingArea {
+  display: grid;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+}
+
+.editorColumn,
+.previewColumn {
+  min-width: 0;
+}
+
+.editorColumn {
+  scroll-margin-top: 24px;
+}
+
+.previewColumn {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.panel,
+.listPanel {
+  min-width: 0;
+  padding: 16px;
+}
+
+.listPanel {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* ==========================================
+   PANEL HEADERS
+========================================== */
+
+.panelHeader,
+.listHeader,
+.previewHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.panelHeader h2,
+.listHeader h2,
+.previewHeader h2 {
+  margin: 0;
+  color: #173b5d;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.panelHeader p,
+.listHeader p,
+.previewHeader p {
+  margin: 6px 0 0;
+  color: #7891a4;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  color: #315a78;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(98, 138, 167, 0.23);
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #173b5d;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input {
+  min-height: 40px;
+}
+
+.textarea {
+  min-height: 92px;
+  height: 92px;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: #4388a6;
+  box-shadow: 0 0 0 3px rgba(67, 136, 183, 0.09);
+}
+
+.input:disabled,
+.textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.counter {
+  color: #8ba2b5;
+  font-size: 9px;
+  text-align: right;
+}
+
+.helperText {
+  color: #8ba2b5;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   IMAGE UPLOAD
+========================================== */
+
+.uploadArea {
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border: 1px dashed rgba(39, 135, 164, 0.4);
+  border-radius: 11px;
+  background: #f7fbfd;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.uploadArea:hover {
+  border-color: #4388a6;
+  background: #f0f8fb;
+}
+
+.fileInput {
+  display: none;
+}
+
+.imagePreview {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  max-height: 145px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eaf0f5;
+}
+
+.imagePreview img {
+  object-fit: cover;
+}
+
+.uploadPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 105px;
+  color: #4388a6;
+  text-align: center;
+}
+
+.uploadPlaceholder svg {
+  width: 25px;
+  height: 25px;
+}
+
+.uploadPlaceholder strong {
+  color: #315b7a;
+  font-size: 12px;
+}
+
+.uploadPlaceholder span {
+  color: #7891a4;
+  font-size: 10px;
+}
+
+.uploadActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fileName {
+  max-width: 100%;
+  overflow: hidden;
+  color: #7891a4;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.outlineButton,
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 12px;
+  border: 1px solid rgba(98, 138, 167, 0.24);
+  border-radius: 8px;
+  background: #fff;
+  color: #397b9d;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.outlineButton:hover:not(:disabled),
+.cancelButton:hover:not(:disabled) {
+  border-color: rgba(67, 136, 166, 0.45);
+  background: #f5fafc;
+}
+
+.outlineButton:disabled,
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(98, 138, 167, 0.14);
+}
+
+.formSecondaryActions,
+.formPrimaryActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deleteEditorButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 11px;
+  border: 1px solid rgba(195, 77, 99, 0.2);
+  border-radius: 8px;
+  background: #fff;
+  color: #b84e61;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.deleteEditorButton:hover:not(:disabled) {
+  background: #fff3f5;
+}
+
+.deleteEditorButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   LOADING / EMPTY STATES
+========================================== */
+
+.loadingState,
+.emptyEditor,
+.emptyList,
+.retryArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 150px;
+  color: #7891a4;
+  font-size: 11px;
+  text-align: center;
+}
+
+.emptyEditor svg,
+.emptyList svg {
+  color: #4388a6;
+}
+
+.emptyEditor strong,
+.emptyList strong {
+  color: #315b7a;
+  font-size: 13px;
+}
+
+.emptyEditor p,
+.retryArea p {
+  max-width: 320px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   LIVE WEBSITE PREVIEW
+========================================== */
+
+.previewSticky {
+  position: static;
+  top: auto;
+}
+
+.previewWebsite {
+  padding: 14px;
+  border: 1px solid rgba(98, 138, 167, 0.1);
+  border-radius: 11px;
+  background: #f5f9fb;
+}
+
+.previewSectionTitle {
+  margin: 0 0 14px;
+  color: #142d55;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  text-align: center;
+}
+
+.previewCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  min-height: 170px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(20, 45, 85, 0.06);
+}
+
+.previewMedia {
+  position: relative;
+  min-width: 0;
+  min-height: 170px;
+  overflow: hidden;
+  background: #eaf0f5;
+}
+
+.previewMedia img {
+  object-fit: cover;
+}
+
+.previewImageEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 170px;
+  color: #91a9b9;
+  font-size: 10px;
+}
+
+.previewContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 15px;
+  background: linear-gradient(135deg, #fff, #f7fafd);
+}
+
+.previewContent h4 {
+  max-width: 14ch;
+  margin: 0;
+  color: #142d55;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+.previewContent p {
+  max-width: 43ch;
+  margin: 8px 0 0;
+  color: #657b91;
+  font-size: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.previewNote {
+  margin: 10px 0 0;
+  color: #8ba2b5;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   CAPABILITY LIST
+========================================== */
+
+.listHeader {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.listHeader h2 {
+  font-size: 15px;
+}
+
+.listHeader p {
+  font-size: 10px;
+}
+
+.list {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+}
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(98, 138, 167, 0.14);
+  border-radius: 9px;
+  background: #fff;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.listRow:hover {
+  border-color: rgba(67, 136, 166, 0.28);
+  background: #fbfdfe;
+}
+
+.listRowActive {
+  border-color: rgba(67, 136, 166, 0.55);
+  background: #f1f8fb;
+}
+
+.listRowDragging {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.dragHandle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 15px;
+  color: #91a9b9;
+  cursor: grab;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+/* THUMBNAIL */
+
+.listThumbnail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid rgba(98, 138, 167, 0.13);
+  border-radius: 7px;
+  background: #eaf0f5;
+  color: #91a9b9;
+}
+
+.listThumbnail img {
+  object-fit: cover;
+}
+
+/* ORDER NUMBER */
+
+.orderNumber {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #edf5f8;
+  color: #397b9d;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* SELECT ROW */
+
+.selectRow {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.listText {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.listText strong {
+  overflow: hidden;
+  color: #173b5d;
+  font-size: 10px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listText small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #7891a4;
+  font-size: 9px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+/* ROW ACTIONS */
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.editButton,
+.smallIconButton,
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(98, 138, 167, 0.17);
+  border-radius: 7px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.editButton {
+  border-color: rgba(67, 136, 166, 0.2);
+  background: #f0f7fa;
+  color: #397b9d;
+}
+
+.deleteButton {
+  border-color: rgba(195, 77, 99, 0.2);
+  background: #fff7f8;
+  color: #c34d63;
+}
+
+.smallIconButton {
+  color: #4388a6;
+}
+
+.editButton:hover:not(:disabled),
+.smallIconButton:hover:not(:disabled) {
+  border-color: rgba(67, 136, 166, 0.4);
+  background: #edf6fa;
+}
+
+.deleteButton:hover:not(:disabled) {
+  border-color: rgba(195, 77, 99, 0.42);
+  background: #ffedf0;
+}
+
+.editButton:disabled,
+.smallIconButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ORDER FOOTER */
+
+.orderFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(98, 138, 167, 0.13);
+}
+
+.orderFooter > span {
+  color: #7891a4;
+  font-size: 9px;
+}
+
+/* ==========================================
+   IMAGE CROP MODAL
+========================================== */
+
+.cropOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(13, 29, 45, 0.68);
+  backdrop-filter: blur(6px);
+  animation: cropFadeIn 0.2s ease;
+}
+
+.cropDialog {
+  display: grid;
+  grid-template-rows: auto minmax(300px, 1fr) auto;
+  width: min(760px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: #f8fbfd;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.24);
+}
+
+.cropHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 25px 17px;
+}
+
+.cropHeader h2 {
+  margin: 0;
+  color: #173b5d;
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.cropHeader p {
+  margin: 8px 0 0;
+  color: #7891a4;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.cropClose {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(98, 138, 167, 0.18);
+  border-radius: 9px;
+  background: #fff;
+  color: #55758e;
+  cursor: pointer;
+}
+
+.cropClose:hover:not(:disabled) {
+  background: #edf5f9;
+}
+
+.cropClose:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* CROP VIEWPORT */
+
+.cropViewport {
+  position: relative;
+  width: 100%;
+  height: min(52svh, 460px);
+  min-height: 300px;
+  overflow: hidden;
+  background: #142d42;
+  touch-action: none;
+}
+
+/* CROP FOOTER */
+
+.cropFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 25px 22px;
+  border-top: 1px solid rgba(98, 138, 167, 0.12);
+  background: #fff;
+}
+
+.cropInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7891a4;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cropRatio {
+  display: grid;
+  place-items: center;
+  min-width: 43px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #eaf4f8;
+  color: #397b9d;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cropActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+/* APPLY CROP */
+
+.applyCropButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 1px solid #245f82;
+  border-radius: 9px;
+  background: #245f82;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.applyCropButton:hover:not(:disabled) {
+  background: #174967;
+}
+
+.applyCropButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spinIcon {
+  animation: cropSpin 1s linear infinite;
+}
+
+@keyframes cropSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cropFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 12px 15px;
+  border: 1px solid rgba(42, 158, 110, 0.2);
+  border-radius: 10px;
+  background: rgba(227, 247, 238, 0.7);
+  color: #23835b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.successMessage > span {
+  flex: 1;
+}
+
+.successMessage button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================
+   DELETE DIALOG
+========================================== */
+
+.deleteDialog {
+  width: min(410px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f5fafc, #eaf3f8);
+  color: #173b5d;
+  box-shadow: 0 20px 60px rgba(20, 45, 85, 0.2);
+}
+
+.deleteDialog::backdrop {
+  background: rgba(15, 35, 54, 0.42);
+  backdrop-filter: blur(5px);
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.dangerIcon {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(226, 110, 126, 0.2);
+  border-radius: 15px;
+  background: rgba(255, 228, 233, 0.8);
+  color: #c34d63;
+}
+
+.dialogContent h2 {
+  margin: 0;
+  color: #173b5d;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.dialogContent p {
+  margin: 12px 0 0;
+  color: #718ca1;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.dialogContent p strong {
+  color: #315b7a;
+}
+
+.dialogActions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.dialogActions button {
+  flex: 1;
+}
+
+.confirmDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #c34d63;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.confirmDeleteButton:hover:not(:disabled) {
+  background: #ae3e55;
+}
+
+.confirmDeleteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewColumn {
+    gap: 15px;
+  }
+
+  .previewSticky {
+    position: static;
+  }
+
+  .listPanel {
+    margin-top: 0;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .headingArea {
+    gap: 12px;
+  }
+
+  .workspace {
+    gap: 15px;
+  }
+
+  .panel,
+  .listPanel {
+    padding: 12px;
+  }
+
+  .panelHeader,
+  .listHeader,
+  .previewHeader {
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+
+  .panelHeader h2,
+  .listHeader h2,
+  .previewHeader h2 {
+    font-size: 15px;
+  }
+
+  .panelHeader p,
+  .listHeader p,
+  .previewHeader p {
+    font-size: 10px;
+  }
+
+  .imagePreview {
+    height: 140px;
+    max-height: 140px;
+  }
+
+  .previewCard {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .previewMedia,
+  .previewImageEmpty {
+    min-height: 180px;
+  }
+
+  .previewContent {
+    padding: 20px;
+  }
+
+  .previewContent h4 {
+    max-width: 100%;
+    font-size: 25px;
+  }
+
+  .previewContent p {
+    font-size: 11px;
+  }
+
+  .listRow {
+    gap: 5px;
+    padding: 7px 5px;
+  }
+
+  .dragHandle {
+    width: 13px;
+  }
+
+  .listThumbnail {
+    width: 42px;
+    height: 36px;
+  }
+
+  .orderNumber {
+    width: 23px;
+    height: 24px;
+  }
+
+  .rowActions {
+    gap: 2px;
+  }
+
+  .editButton,
+  .smallIconButton,
+  .deleteButton {
+    flex-basis: 25px;
+    width: 25px;
+    min-width: 25px;
+    height: 25px;
+  }
+
+  .listText strong {
+    font-size: 9px;
+  }
+
+  .listText small {
+    font-size: 8px;
+  }
+
+  .formActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formSecondaryActions,
+  .formPrimaryActions {
+    width: 100%;
+  }
+
+  .formPrimaryActions {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .formPrimaryActions button {
+    width: 100%;
+  }
+
+  .deleteEditorButton {
+    width: 100%;
+  }
+
+  .orderFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .orderFooter button {
+    width: 100%;
+  }
+
+  /* CROP MOBILE */
+
+  .cropOverlay {
+    padding: 10px;
+  }
+
+  .cropDialog {
+    grid-template-rows: auto minmax(260px, 1fr) auto;
+    max-height: calc(100svh - 20px);
+    border-radius: 13px;
+  }
+
+  .cropHeader {
+    padding: 17px 17px 14px;
+  }
+
+  .cropHeader h2 {
+    font-size: 18px;
+  }
+
+  .cropHeader p {
+    max-width: 260px;
+    font-size: 10px;
+  }
+
+  .cropViewport {
+    height: min(52svh, 400px);
+    min-height: 260px;
+  }
+
+  .cropFooter {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 17px 18px;
+  }
+
+  .cropActions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    width: 100%;
+  }
+
+  .cropActions button {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .listRow {
+    gap: 4px;
+    padding: 7px 5px;
+  }
+
+  .listThumbnail {
+    width: 39px;
+    height: 36px;
+  }
+
+  .orderNumber {
+    width: 22px;
+    height: 24px;
+  }
+
+  .editButton,
+  .smallIconButton,
+  .deleteButton {
+    flex-basis: 24px;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+  }
+
+  .rowActions {
+    gap: 1px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .textarea,
+  .uploadArea,
+  .listRow,
+  .outlineButton,
+  .cancelButton,
+  .editButton,
+  .smallIconButton,
+  .deleteButton,
+  .deleteEditorButton {
+    transition: none;
+  }
+
+  .cropOverlay {
+    animation: none;
+  }
+
+  .spinIcon {
+    animation-duration: 2s;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE LAYOUT PATCH
+   Menjaga workspace tetap berada di dalam lebar kontainer.
+========================================================= */
+
+.workspace,
+.headingArea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.workspace {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: start;
+  gap: clamp(14px, 1.5vw, 20px);
+}
+
+.workspace *,
+.headingArea * {
+  box-sizing: border-box;
+}
+
+.editorColumn,
+.previewColumn,
+.previewSticky,
+.previewSticky > *,
+.panel,
+.listPanel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.previewColumn {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.previewWebsite {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.previewCard {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.previewMedia,
+.previewContent {
+  min-width: 0;
+}
+
+.previewContent {
+  overflow: hidden;
+}
+
+.previewContent h4,
+.previewContent p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CROP MODAL
+   Tinggi dialog dibatasi viewport; area crop mengisi ruang
+   yang tersedia tanpa memaksa modal melewati layar.
+========================================================= */
+
+.cropOverlay {
+  padding: clamp(10px, 2vw, 20px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cropDialog {
+  width: min(900px, 100%);
+  height: min(760px, calc(100dvh - 40px));
+  max-height: calc(100dvh - 40px);
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  box-sizing: border-box;
+}
+
+.cropHeader,
+.cropFooter {
+  min-width: 0;
+}
+
+.cropViewport {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cropViewport :global(.reactEasyCrop_Container) {
+  touch-action: none !important;
+  cursor: grab;
+}
+
+.cropViewport :global(.reactEasyCrop_Container:active) {
+  cursor: grabbing;
+}
+
+.cropInfo {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.cropActions {
+  flex-shrink: 0;
+}
+
+/* Laptop dengan area konten lebih sempit: susun panel vertikal. */
+@media (max-width: 1120px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .editorColumn,
+  .previewColumn {
+    width: 100%;
+  }
+
+  .previewColumn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewSticky {
+    position: static;
+  }
+}
+
+/* Tablet dan ponsel. */
+@media (max-width: 760px) {
+  .workspace {
+    gap: 14px;
+  }
+
+  .previewCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .previewMedia {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .previewImageEmpty {
+    min-height: 0;
+  }
+
+  .previewContent {
+    padding: 17px;
+  }
+
+  .previewContent h4 {
+    font-size: clamp(20px, 5vw, 26px);
+  }
+
+  .cropDialog {
+    width: 100%;
+    height: min(720px, calc(100dvh - 20px));
+    max-height: calc(100dvh - 20px);
+    border-radius: 13px;
+  }
+
+  .cropViewport {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .cropOverlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .cropDialog {
+    height: min(680px, calc(100dvh - 20px));
+    max-height: calc(100dvh - 20px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .cropHeader {
+    padding: 15px 16px 12px;
+  }
+
+  .cropHeader p {
+    max-width: 250px;
+  }
+
+  .cropFooter {
+    gap: 12px;
+    padding: 13px 16px 15px;
+  }
+
+  .cropInfo {
+    width: 100%;
+  }
+
+  .cropActions {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    width: 100%;
+  }
+
+  .cropActions button {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Layar sangat pendek: prioritaskan area gambar tanpa memotong tombol. */
+@media (max-height: 620px) and (min-width: 601px) {
+  .cropDialog {
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .cropHeader {
+    padding-top: 13px;
+    padding-bottom: 10px;
+  }
+
+  .cropFooter {
+    padding-top: 11px;
+    padding-bottom: 13px;
+  }
+}
+
+/* Cegah elemen panjang memaksa grid melebar. */
+.listPanel,
+.list,
+.listRow,
+.listText,
+.form,
+.field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.listRow {
+  box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+  .listRow {
+    gap: 4px;
+  }
+
+  .listText strong,
+  .listText small {
+    max-width: 100%;
+  }
+
+  .rowActions {
+    gap: 2px;
+  }
+}
